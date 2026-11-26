@@ -1,0 +1,77 @@
+{
+  "restaurantes": [
+    { "id": "rest-hamburgueria", "nome": "Hamburgueria Larica", "tipo": "HAMBURGUERIA" },
+    { "id": "rest-pizzaria", "nome": "Pizzaria Larica", "tipo": "PIZZARIA" }
+  ],
+  "produtos": [
+    {
+      "id": "hamb-classico", "restauranteId": "rest-hamburgueria", "nome": "Hambúrguer Clássico", "tipo": "HAMBURGUER", "disponivel": true, "precoBase": 2500,
+      "opcoes": [
+        { "id": "hamb-classico:pao-tradicional", "produtoId": "hamb-classico", "grupo": "pao", "nome": "Tradicional", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-classico:pao-brioche", "produtoId": "hamb-classico", "grupo": "pao", "nome": "Brioche", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-classico:ponto-malpassado", "produtoId": "hamb-classico", "grupo": "ponto", "nome": "Malpassado", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-classico:ponto-aoponto", "produtoId": "hamb-classico", "grupo": "ponto", "nome": "Ao ponto", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-classico:ponto-bempassado", "produtoId": "hamb-classico", "grupo": "ponto", "nome": "Bem-passado", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-classico:ing-alface", "produtoId": "hamb-classico", "grupo": "ingrediente", "nome": "Alface", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-classico:ing-tomate", "produtoId": "hamb-classico", "grupo": "ingrediente", "nome": "Tomate", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-classico:ing-cebola", "produtoId": "hamb-classico", "grupo": "ingrediente", "nome": "Cebola", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-classico:ing-molho", "produtoId": "hamb-classico", "grupo": "ingrediente", "nome": "Molho", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-classico:adic-queijo", "produtoId": "hamb-classico", "grupo": "adicional", "nome": "Queijo", "acrescimo": 300, "disponivel": true },
+        { "id": "hamb-classico:adic-bacon", "produtoId": "hamb-classico", "grupo": "adicional", "nome": "Bacon", "acrescimo": 500, "disponivel": true },
+        { "id": "hamb-classico:adic-ovo", "produtoId": "hamb-classico", "grupo": "adicional", "nome": "Ovo", "acrescimo": 300, "disponivel": true }
+      ]
+    },
+    {
+      "id": "hamb-larica", "restauranteId": "rest-hamburgueria", "nome": "Hambúrguer Larica", "tipo": "HAMBURGUER", "disponivel": true, "precoBase": 3200,
+      "opcoes": [
+        { "id": "hamb-larica:pao-tradicional", "produtoId": "hamb-larica", "grupo": "pao", "nome": "Tradicional", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-larica:pao-brioche", "produtoId": "hamb-larica", "grupo": "pao", "nome": "Brioche", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-larica:ponto-malpassado", "produtoId": "hamb-larica", "grupo": "ponto", "nome": "Malpassado", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-larica:ponto-aoponto", "produtoId": "hamb-larica", "grupo": "ponto", "nome": "Ao ponto", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-larica:ponto-bempassado", "produtoId": "hamb-larica", "grupo": "ponto", "nome": "Bem-passado", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-larica:ing-alface", "produtoId": "hamb-larica", "grupo": "ingrediente", "nome": "Alface", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-larica:ing-tomate", "produtoId": "hamb-larica", "grupo": "ingrediente", "nome": "Tomate", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-larica:ing-picles", "produtoId": "hamb-larica", "grupo": "ingrediente", "nome": "Picles", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-larica:ing-molho-especial", "produtoId": "hamb-larica", "grupo": "ingrediente", "nome": "Molho especial", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-larica:adic-queijo", "produtoId": "hamb-larica", "grupo": "adicional", "nome": "Queijo", "acrescimo": 300, "disponivel": true },
+        { "id": "hamb-larica:adic-bacon", "produtoId": "hamb-larica", "grupo": "adicional", "nome": "Bacon", "acrescimo": 500, "disponivel": true },
+        { "id": "hamb-larica:adic-ovo", "produtoId": "hamb-larica", "grupo": "adicional", "nome": "Ovo", "acrescimo": 300, "disponivel": true }
+      ]
+    },
+    {
+      "id": "hamb-duplo", "restauranteId": "rest-hamburgueria", "nome": "Hambúrguer Duplo", "tipo": "HAMBURGUER", "disponivel": false, "precoBase": 3800,
+      "opcoes": [
+        { "id": "hamb-duplo:pao-tradicional", "produtoId": "hamb-duplo", "grupo": "pao", "nome": "Tradicional", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-duplo:pao-brioche", "produtoId": "hamb-duplo", "grupo": "pao", "nome": "Brioche", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-duplo:ponto-malpassado", "produtoId": "hamb-duplo", "grupo": "ponto", "nome": "Malpassado", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-duplo:ponto-aoponto", "produtoId": "hamb-duplo", "grupo": "ponto", "nome": "Ao ponto", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-duplo:ponto-bempassado", "produtoId": "hamb-duplo", "grupo": "ponto", "nome": "Bem-passado", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-duplo:ing-alface", "produtoId": "hamb-duplo", "grupo": "ingrediente", "nome": "Alface", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-duplo:ing-tomate", "produtoId": "hamb-duplo", "grupo": "ingrediente", "nome": "Tomate", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-duplo:ing-cebola", "produtoId": "hamb-duplo", "grupo": "ingrediente", "nome": "Cebola", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-duplo:ing-molho", "produtoId": "hamb-duplo", "grupo": "ingrediente", "nome": "Molho", "acrescimo": 0, "disponivel": true },
+        { "id": "hamb-duplo:adic-queijo", "produtoId": "hamb-duplo", "grupo": "adicional", "nome": "Queijo", "acrescimo": 300, "disponivel": true },
+        { "id": "hamb-duplo:adic-bacon", "produtoId": "hamb-duplo", "grupo": "adicional", "nome": "Bacon", "acrescimo": 500, "disponivel": true },
+        { "id": "hamb-duplo:adic-ovo", "produtoId": "hamb-duplo", "grupo": "adicional", "nome": "Ovo", "acrescimo": 300, "disponivel": true }
+      ]
+    },
+    {
+      "id": "pizza-larica", "restauranteId": "rest-pizzaria", "nome": "Monte sua pizza", "tipo": "PIZZA", "disponivel": true, "precoBase": 0,
+      "opcoes": [
+        { "id": "pizza-larica:tam-p", "produtoId": "pizza-larica", "grupo": "tamanho", "nome": "P", "acrescimo": 2000, "disponivel": true },
+        { "id": "pizza-larica:tam-m", "produtoId": "pizza-larica", "grupo": "tamanho", "nome": "M", "acrescimo": 2800, "disponivel": true },
+        { "id": "pizza-larica:tam-g", "produtoId": "pizza-larica", "grupo": "tamanho", "nome": "G", "acrescimo": 3600, "disponivel": true },
+        { "id": "pizza-larica:sab-marguerita", "produtoId": "pizza-larica", "grupo": "sabor", "nome": "Marguerita", "acrescimo": 1200, "disponivel": true },
+        { "id": "pizza-larica:sab-calabresa", "produtoId": "pizza-larica", "grupo": "sabor", "nome": "Calabresa", "acrescimo": 1400, "disponivel": true },
+        { "id": "pizza-larica:sab-frango-catupiry", "produtoId": "pizza-larica", "grupo": "sabor", "nome": "Frango com catupiry", "acrescimo": 1600, "disponivel": true },
+        { "id": "pizza-larica:sab-quatro-queijos", "produtoId": "pizza-larica", "grupo": "sabor", "nome": "Quatro queijos", "acrescimo": 1800, "disponivel": true },
+        { "id": "pizza-larica:sab-portuguesa", "produtoId": "pizza-larica", "grupo": "sabor", "nome": "Portuguesa", "acrescimo": 1700, "disponivel": false },
+        { "id": "pizza-larica:borda-sem-recheio", "produtoId": "pizza-larica", "grupo": "borda", "nome": "Sem recheio", "acrescimo": 0, "disponivel": true },
+        { "id": "pizza-larica:borda-catupiry", "produtoId": "pizza-larica", "grupo": "borda", "nome": "Catupiry", "acrescimo": 800, "disponivel": true },
+        { "id": "pizza-larica:adic-bacon", "produtoId": "pizza-larica", "grupo": "adicional", "nome": "Bacon", "acrescimo": 500, "disponivel": true },
+        { "id": "pizza-larica:adic-azeitona", "produtoId": "pizza-larica", "grupo": "adicional", "nome": "Azeitona", "acrescimo": 300, "disponivel": true },
+        { "id": "pizza-larica:adic-cebola", "produtoId": "pizza-larica", "grupo": "adicional", "nome": "Cebola", "acrescimo": 200, "disponivel": true }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+@baseUrl = http://localhost:3001
+
+### Catálogo das duas lojas
+GET {{baseUrl}}/restaurantes
+
+### Produtos com opções e disponibilidade
+GET {{baseUrl}}/restaurantes/rest-hamburgueria/produtos
+
+### Clássico com queijo e bacon: 3300 + entrega600 =3900
+POST {{baseUrl}}/carrinho/validar
+Content-Type: application/json
+
+{
+  "itens": [{
+    "produtoId": "hamb-classico",
+    "quantidade": 1,
+    "opcoes": ["hamb-classico:pao-brioche", "hamb-classico:ponto-aoponto", "hamb-classico:ing-alface", "hamb-classico:adic-queijo", "hamb-classico:adic-bacon"]
+  }]
+}
+
+### Pizza M com dois sabores e sem borda:4600, com entrega5200
+POST {{baseUrl}}/carrinho/validar
+Content-Type: application/json
+
+{
+  "itens": [{
+    "produtoId": "pizza-larica",
+    "quantidade": 1,
+    "opcoes": ["pizza-larica:tam-m", "pizza-larica:sab-marguerita", "pizza-larica:sab-quatro-queijos", "pizza-larica:borda-sem-recheio"]
+  }]
+}
+
+### Criar pedido com total adulterado que o servidor ignora
+POST {{baseUrl}}/pedidos
+Content-Type: application/json
+
+{
+  "itens": [{
+    "produtoId": "hamb-classico",
+    "quantidade": 1,
+    "observacao": "Sem guardanapo",
+    "opcoes": ["hamb-classico:pao-tradicional", "hamb-classico:ponto-aoponto", "hamb-classico:adic-queijo", "hamb-classico:adic-bacon"]
+  }],
+  "endereco": "Rua de Demonstração, 123",
+  "pagamento": "PIX",
+  "total": 100
+}
+
+### Fila para restaurante e entregador
+GET {{baseUrl}}/restaurante/pedidos
+
+### Substituir pedidoId pelo id recebido na criação
+@pedidoId = substituir-pelo-id-retornado
+GET {{baseUrl}}/pedidos/{{pedidoId}}
+
+### Preparar. Próximos passos:PRONTO, SAIU_PARA_ENTREGA, ENTREGUE
+PATCH {{baseUrl}}/pedidos/{{pedidoId}}/status
+Content-Type: application/json
+
+{"status":"EM_PREPARO"}

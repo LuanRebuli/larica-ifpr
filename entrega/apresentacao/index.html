@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larica · Apresentação</title>
+<link rel="icon" href="assets/larica-icone.png">
+<style>
+@font-face { font-family: Nunito; src: url('assets/nunito.ttf') format('truetype'); font-weight: 200 1000; font-display: block; }
+:root {
+  --orange: #ea580c; --orange-dark: #c2410c; --ink: #111827; --outline: #2a1308; --cream: #fff7ed; --brown: #7c2d12;
+  --muted: #5f5148; --surface: #fffdfb; --line: #ead7c3; --yellow: #fbbf24; --green: #28734a; --red: #b42318;
+  --panel-burger: #fdba74; --panel-soft: #fed7aa; --panel-pizza: #fde68a;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #1b0d05; overflow: hidden; font-family: Nunito, system-ui, sans-serif; color: var(--ink); }
+#viewport { position: fixed; inset: 0; overflow: hidden; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center center; }
+.slide { position: absolute; inset: 0; padding: 96px 120px 110px; background: var(--cream); display: none; flex-direction: column; overflow: hidden; }
+.slide.active { display: flex; }
+.slide.dark { background: var(--outline); color: var(--cream); }
+.slide.orange { background: var(--orange); }
+h1, h2, h3, p { margin: 0; }
+.kicker { font-size: 26px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--brown); }
+.dark .kicker { color: var(--yellow); }
+h2.title { font-size: 92px; font-weight: 900; line-height: 1; letter-spacing: -0.035em; margin-top: 18px; max-width: 1500px; }
+.lead { font-size: 36px; font-weight: 600; line-height: 1.35; color: var(--muted); margin-top: 24px; max-width: 1300px; }
+.dark .lead { color: #f3dcc7; }
+.card { background: var(--surface); border: 3px solid var(--outline); border-radius: 32px; box-shadow: 0 8px 0 var(--outline); }
+.foot { position: absolute; left: 120px; right: 120px; bottom: 40px; display: flex; justify-content: space-between; align-items: center; font-size: 22px; font-weight: 800; color: var(--muted); }
+.dark .foot { color: #d9bfa5; }
+.foot img { height: 40px; }
+.row { display: flex; gap: 40px; }
+.grow { flex: 1; }
+.mt-auto { margin-top: auto; }
+.chip { display: inline-flex; align-items: center; gap: 12px; padding: 10px 24px; border-radius: 999px; border: 3px solid var(--outline); background: var(--surface); font-size: 28px; font-weight: 900; }
+
+/* Capa */
+.slide.cover.active { display: grid; }
+.cover { display: grid; grid-template-columns: 1fr 820px; gap: 40px; padding: 0; }
+.cover-copy { display: flex; flex-direction: column; justify-content: center; padding: 96px 0 96px 120px; gap: 32px; }
+.cover-copy .logo { width: 520px; }
+.cover-copy h1 { font-size: 132px; font-weight: 900; line-height: .92; letter-spacing: -0.04em; }
+.cover-copy h1 em { font-style: normal; color: var(--orange-dark); }
+.cover-copy .sub { font-size: 40px; font-weight: 700; color: #3b2f28; }
+.cover-meta { font-size: 28px; font-weight: 700; color: var(--muted); line-height: 1.5; }
+.cover-meta strong { color: var(--ink); }
+.cover-art { position: relative; background: var(--orange); border-left: 3px solid var(--outline); background-image: radial-gradient(circle at 1px 1px, #ffffff2e 3px, transparent 3.5px); background-size: 40px 40px; }
+.cover-art .burger { position: absolute; width: 620px; left: 40px; bottom: 120px; }
+.cover-art .pizza { position: absolute; width: 520px; right: -150px; top: 90px; transform: rotate(14deg); }
+.cover-art svg { width: 100%; height: auto; overflow: visible; }
+.sticker { position: absolute; padding: 12px 28px; border: 3px solid var(--outline); border-radius: 999px; background: #fff; font-size: 32px; font-weight: 900; box-shadow: 0 5px 0 var(--outline); }
+
+/* Escopo e perfis */
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: auto; }
+.trio .card { padding: 48px; display: flex; flex-direction: column; gap: 20px; min-height: 420px; }
+.trio .tag { align-self: flex-start; font-size: 22px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; padding: 6px 16px; border-radius: 999px; background: var(--panel-soft); border: 2px solid var(--outline); }
+.trio h3 { font-size: 56px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; }
+.trio p { font-size: 32px; line-height: 1.35; color: #3b2f28; font-weight: 600; }
+.trio .icon { width: 96px; height: 96px; border-radius: 24px; display: grid; place-items: center; border: 3px solid var(--outline); background: var(--panel-burger); }
+.trio .icon svg { width: 52px; height: 52px; }
+.flow { display: grid; grid-template-columns: 1fr 90px 1fr 90px 1fr; align-items: stretch; margin-top: auto; }
+.flow .arrow { display: grid; place-items: center; }
+.flow .arrow svg { width: 70px; }
+.note-line { margin-top: 40px; font-size: 30px; font-weight: 700; color: var(--muted); }
+
+/* Arquitetura */
+.layers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: auto; align-items: stretch; }
+.layer { position: relative; padding: 44px 40px; border: 3px solid var(--outline); background: var(--surface); display: flex; flex-direction: column; gap: 16px; min-height: 440px; }
+.layer + .layer { border-left: 0; }
+.layer:first-child { border-radius: 32px 0 0 32px; }
+.layer:last-child { border-radius: 0 32px 32px 0; }
+.layer:nth-child(1) { background: var(--panel-soft); }
+.layer:nth-child(2) { background: var(--panel-burger); }
+.layer:nth-child(3) { background: var(--panel-pizza); }
+.layer:nth-child(4) { background: #e9e1d8; }
+.layer .name { font-size: 64px; font-weight: 900; letter-spacing: -0.02em; }
+.layer .tech { font-size: 30px; font-weight: 900; color: var(--brown); }
+.layer p { font-size: 30px; line-height: 1.35; font-weight: 600; color: #2b211b; }
+.layer .hop { position: absolute; right: -34px; top: 50%; transform: translateY(-50%); z-index: 2; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--outline); color: #fff; font-size: 34px; font-weight: 900; }
+
+/* OO */
+.uml { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 60px; margin-top: 40px; position: relative; }
+.cls { border: 3px solid var(--outline); border-radius: 20px; background: var(--surface); overflow: hidden; box-shadow: 0 6px 0 var(--outline); }
+.cls header { padding: 14px 24px; background: var(--panel-soft); border-bottom: 3px solid var(--outline); font-size: 34px; font-weight: 900; }
+.cls header small { display: block; font-size: 22px; font-weight: 800; color: var(--brown); }
+.cls div { padding: 14px 24px; font-size: 26px; font-weight: 700; font-family: ui-monospace, Consolas, monospace; line-height: 1.45; }
+.cls .rule { font-family: Nunito, sans-serif; font-weight: 800; color: var(--brown); border-top: 2px dashed var(--line); }
+.oo-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; margin-top: auto; align-items: end; }
+.oo-points { display: flex; flex-direction: column; gap: 24px; }
+.oo-points .card { padding: 30px 36px; box-shadow: 0 6px 0 var(--outline); }
+.oo-points h3 { font-size: 30px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; color: var(--orange-dark); }
+.oo-points p { font-size: 30px; font-weight: 600; line-height: 1.35; margin-top: 6px; }
+.oo-points code { font-family: ui-monospace, Consolas, monospace; font-weight: 800; font-size: .92em; background: var(--panel-soft); padding: 0 8px; border-radius: 8px; }
+.uml-top { grid-column: 1 / -1; justify-self: center; width: 60%; }
+.uml-mid { grid-column: 1 / -1; justify-self: center; width: 52%; }
+
+/* Preço interativo */
+.price-wrap { display: grid; grid-template-columns: 1fr 760px; gap: 56px; margin-top: 48px; flex: 1; min-height: 0; }
+.tabs { display: inline-flex; gap: 8px; padding: 8px; border: 3px solid var(--outline); border-radius: 999px; background: var(--surface); align-self: flex-start; }
+.tabs button { font: inherit; font-size: 30px; font-weight: 900; padding: 12px 34px; border: 0; border-radius: 999px; background: transparent; cursor: pointer; color: var(--ink); }
+.tabs button[aria-pressed='true'] { background: var(--outline); color: #fff; }
+.opts { display: flex; flex-direction: column; gap: 26px; margin-top: 34px; }
+.opt-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.opt-row > span { width: 170px; font-size: 26px; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; color: var(--brown); }
+.opt { font: inherit; font-size: 26px; font-weight: 800; padding: 14px 20px; border-radius: 18px; border: 3px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); }
+.opt small { font-weight: 700; color: var(--muted); margin-left: 8px; font-size: 24px; }
+.opt[aria-pressed='true'] { border-color: var(--outline); background: #fff1e0; box-shadow: 0 5px 0 var(--outline); }
+.opt:disabled { opacity: .5; cursor: not-allowed; text-decoration: line-through; }
+.receipt { padding: 44px 48px; display: flex; flex-direction: column; gap: 18px; align-self: start; }
+.receipt .line { display: flex; justify-content: space-between; font-size: 32px; font-weight: 700; }
+.receipt .line.max { color: var(--orange-dark); }
+.receipt hr { border: 0; border-top: 3px dashed var(--line); margin: 6px 0; width: 100%; }
+.receipt .total { display: flex; justify-content: space-between; align-items: baseline; }
+.receipt .total span { font-size: 34px; font-weight: 900; }
+.receipt .total strong { font-size: 104px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; }
+.receipt .with-fee { font-size: 30px; font-weight: 800; color: var(--muted); text-align: right; }
+.alert { padding: 16px 24px; border-radius: 16px; background: #fdecea; color: var(--red); font-size: 28px; font-weight: 800; border: 3px solid var(--red); }
+.alert[hidden] { display: none; }
+
+/* Estados */
+.states { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; margin-top: 64px; }
+.state { font: inherit; text-align: left; padding: 30px 26px; border-radius: 26px; border: 3px solid #cdb8a4; background: #fff; color: #8a7b70; cursor: pointer; display: flex; flex-direction: column; gap: 14px; min-height: 230px; }
+.state b { font-size: 24px; font-weight: 900; letter-spacing: .06em; }
+.state span { font-size: 34px; font-weight: 900; line-height: 1.1; }
+.state.done { border-color: var(--outline); background: var(--panel-soft); color: var(--ink); }
+.state.current { background: var(--orange-dark); color: #fff; border-color: var(--outline); box-shadow: 0 8px 0 var(--outline); }
+.state-out { margin-top: 44px; display: flex; gap: 32px; align-items: center; }
+.http { font-family: ui-monospace, Consolas, monospace; font-size: 34px; font-weight: 800; padding: 22px 30px; border-radius: 20px; border: 3px solid var(--outline); background: var(--surface); flex: 1; }
+.http.ok { border-color: var(--green); color: var(--green); }
+.http.err { border-color: var(--red); color: var(--red); background: #fdecea; }
+.state-actions { display: flex; gap: 16px; }
+.btn { font: inherit; font-size: 30px; font-weight: 900; padding: 20px 34px; border-radius: 18px; border: 3px solid var(--outline); background: var(--orange-dark); color: #fff; box-shadow: 0 6px 0 var(--outline); cursor: pointer; }
+.btn.ghost { background: var(--surface); color: var(--ink); }
+.btn:active { transform: translateY(6px); box-shadow: none; }
+
+/* Testes */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: auto; }
+.stat { padding: 48px; }
+.stat strong { display: block; font-size: 220px; font-weight: 900; letter-spacing: -0.05em; line-height: .9; color: var(--orange-dark); }
+.stat span { font-size: 40px; font-weight: 900; }
+.stat p { font-size: 28px; font-weight: 600; color: var(--muted); margin-top: 12px; line-height: 1.35; }
+
+/* App e vídeo */
+.live-wrap { position: relative; margin-top: 36px; flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 360px; gap: 40px; }
+.frame { position: relative; border: 3px solid var(--outline); border-radius: 28px; overflow: hidden; background: #fff; box-shadow: 0 8px 0 var(--outline); }
+.frame .bar { height: 54px; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 3px solid var(--outline); background: var(--surface); font-size: 22px; font-weight: 800; color: var(--muted); }
+.frame .bar i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--outline); background: var(--panel-burger); }
+.frame .bar .url { margin-left: 12px; padding: 4px 18px; border-radius: 999px; background: var(--cream); border: 2px solid var(--line); }
+.frame iframe { position: absolute; left: 0; top: 54px; width: 1440px; height: 810px; border: 0; transform-origin: 0 0; }
+.offline { position: absolute; inset: 54px 0 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 24px; background: var(--cream); text-align: center; padding: 40px; }
+.offline.show { display: flex; }
+.offline h3 { font-size: 56px; font-weight: 900; }
+.offline p { font-size: 30px; font-weight: 600; color: var(--muted); max-width: 900px; line-height: 1.4; }
+.offline code { font-family: ui-monospace, Consolas, monospace; background: #fff; border: 2px solid var(--line); padding: 4px 12px; border-radius: 10px; font-size: 28px; }
+.steps { display: flex; flex-direction: column; gap: 14px; }
+.steps li { list-style: none; padding: 16px 22px; border-radius: 22px; border: 3px solid var(--outline); background: var(--surface); font-size: 25px; font-weight: 800; line-height: 1.3; }
+.steps li b { display: block; font-size: 20px; letter-spacing: .08em; text-transform: uppercase; color: var(--orange-dark); }
+.steps { margin: 0; padding: 0; }
+video { display: block; width: 100%; height: 100%; background: #000; object-fit: contain; }
+.video-frame { margin: 36px auto 0; width: 1500px; height: 844px; border: 3px solid var(--outline); border-radius: 28px; overflow: hidden; box-shadow: 0 8px 0 var(--outline); background: #000; }
+
+/* Limites */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 56px; }
+.two .card { padding: 48px; }
+.two h3 { font-size: 52px; font-weight: 900; margin: 14px 0 18px; }
+.two ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.two li { font-size: 32px; font-weight: 700; line-height: 1.3; padding-left: 40px; position: relative; }
+.two li::before { content: ''; position: absolute; left: 0; top: 12px; width: 20px; height: 20px; border-radius: 6px; border: 3px solid var(--outline); background: var(--panel-burger); }
+.two .later li::before { background: var(--green); border-color: var(--green); }
+.thanks { margin-top: auto; display: flex; align-items: center; justify-content: space-between; }
+.thanks strong { font-size: 120px; font-weight: 900; letter-spacing: -0.04em; }
+
+/* Interface do deck */
+#hud { opacity: .85; transition: opacity .2s; position: fixed; right: 18px; bottom: 14px; z-index: 10; display: flex; gap: 10px; align-items: center; font: 800 15px Nunito, system-ui, sans-serif; color: #f3dcc7; }
+#hud button { font: inherit; color: inherit; background: #2a1308; border: 2px solid #7c4a2c; border-radius: 10px; padding: 6px 12px; cursor: pointer; }
+#counter { min-width: 76px; text-align: center; background: #2a1308; color: #fff; border-radius: 10px; padding: 8px 10px; }
+#progress { position: fixed; left: 0; bottom: 0; height: 5px; background: var(--orange); z-index: 10; transition: width .25s ease; }
+#notes { position: fixed; left: 18px; right: 18px; bottom: 54px; z-index: 11; display: none; padding: 18px 24px; border-radius: 16px; background: #fffdfb; border: 3px solid #2a1308; font: 600 20px/1.45 Nunito, system-ui, sans-serif; color: #111827; max-height: 40vh; overflow: auto; box-shadow: 0 6px 0 #2a1308; }
+#notes.show { display: block; }
+#notes b { color: #c2410c; }
+#hud:hover, #hud:focus-within { opacity: 1; } body.fs #hud #btn-notes, body.fs #hud #btn-fs { display: none; } body.clean #hud { opacity: 0; }
+:focus-visible { outline: 4px solid var(--orange); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 1 Capa -->
+<section class="slide cover" data-notes="<b>Luan · 0:30.</b> Apresentar a equipe e o projeto acadêmico de delivery local: uma hamburgueria e uma pizzaria de demonstração. Em seguida, Hiran apresenta o problema.">
+  <div class="cover-copy">
+    <img class="logo" src="assets/larica-logo.png" alt="Larica">
+    <span class="kicker">Projetos Orientados a Objetos</span>
+    <h1>Delivery<br><em>personalizável</em></h1>
+    <p class="sub">Do cardápio ao pedido entregue.</p>
+    <p class="cover-meta"><strong>Luan de Sordi Rebuli · Hiran Zanatta Filho</strong><br>Prof. Carlos Magno Nunes · IFPR Campus Paranaguá · 26 de novembro de 2026</p>
+  </div>
+  <div class="cover-art" aria-hidden="true">
+    <div class="pizza"><svg viewBox="0 0 220 200" aria-hidden="true" focusable="false"><g transform="translate(110 100) scale(1)"><ellipse cx="0" cy="92" rx="80" ry="8" fill="#2a130822"></ellipse><circle stroke="#2a1308" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" r="88" fill="#e9a645"></circle><circle r="80" fill="none" stroke="#fffaf0" stroke-width="7" stroke-dasharray="10 7"></circle><circle stroke="#2a1308" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" r="74" fill="#d9472b"></circle><path stroke="#2a1308" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="#ffd36b" d="M0 -68 C30 -70 58 -46 64 -18 C72 14 56 48 26 62 C-2 72 -38 64 -56 40 C-74 14 -68 -26 -46 -50 C-32 -64 -16 -68 0 -68 Z"></path><path stroke="#2a1308" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="#3f9b4a" d="M-52 -38 q8 -10 16 0 q-8 10 -16 0 Z"></path><circle stroke="#2a1308" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" cx="-58" cy="4" r="9" fill="#fffaf0"></circle><circle stroke="#2a1308" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" cx="-36" cy="40" r="8" fill="#e5483b"></circle><path stroke="#2a1308" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="#3f9b4a" d="M-28 -8 q8 -10 16 0 q-8 10 -16 0 Z"></path><circle stroke="#2a1308" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" cx="-18" cy="62" r="9" fill="#fffaf0"></circle><circle stroke="#2a1308" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" cx="-64" cy="-22" r="8" fill="#e5483b"></circle><path stroke="#2a1308" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="#3f9b4a" d="M-38 18 q8 -10 16 0 q-8 10 -16 0 Z"></path><circle stroke="#2a1308" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" cx="-50" cy="54" r="9" fill="#fffaf0"></circle><circle stroke="#2a1308" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" cx="-12" cy="-54" r="8" fill="#e5483b"></circle><path stroke="#2a1308" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="#3f9b4a" d="M-34 -30 q8 -10 16 0 q-8 10 -16 0 Z"></path><g><circle stroke="#2a1308" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" cx="44" cy="38.96" r="10" fill="#b8402e"></circle><circle cx="41" cy="36.96" r="2" fill="#f2b2a3"></circle><circle cx="48" cy="41.96" r="1.8" fill="#f2b2a3"></circle></g><g><circle stroke="#2a1308" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" cx="58" cy="0.31999999999999984" r="10" fill="#b8402e"></circle><circle cx="55" cy="-1.6800000000000002" r="2" fill="#f2b2a3"></circle><circle cx="62" cy="3.32" r="1.8" fill="#f2b2a3"></circle></g><g><circle stroke="#2a1308" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" cx="36" cy="-32.800000000000004" r="10" fill="#b8402e"></circle><circle cx="33" cy="-34.800000000000004" r="2" fill="#f2b2a3"></circle><circle cx="40" cy="-29.800000000000004" r="1.8" fill="#f2b2a3"></circle></g><g><circle stroke="#2a1308" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" cx="20" cy="11.36" r="10" fill="#b8402e"></circle><circle cx="17" cy="9.36" r="2" fill="#f2b2a3"></circle><circle cx="24" cy="14.36" r="1.8" fill="#f2b2a3"></circle></g><g><circle stroke="#2a1308" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" cx="18" cy="-53.04" r="10" fill="#b8402e"></circle><circle cx="15" cy="-55.04" r="2" fill="#f2b2a3"></circle><circle cx="22" cy="-50.04" r="1.8" fill="#f2b2a3"></circle></g><g><circle stroke="#2a1308" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" cx="64" cy="24.240000000000002" r="10" fill="#b8402e"></circle><circle cx="61" cy="22.240000000000002" r="2" fill="#f2b2a3"></circle><circle cx="68" cy="27.240000000000002" r="1.8" fill="#f2b2a3"></circle></g><g><circle stroke="#2a1308" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" cx="30" cy="-12.560000000000002" r="10" fill="#b8402e"></circle><circle cx="27" cy="-14.560000000000002" r="2" fill="#f2b2a3"></circle><circle cx="34" cy="-9.560000000000002" r="1.8" fill="#f2b2a3"></circle></g><g><circle stroke="#2a1308" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" cx="50" cy="-45.68" r="10" fill="#b8402e"></circle><circle cx="47" cy="-47.68" r="2" fill="#f2b2a3"></circle><circle cx="54" cy="-42.68" r="1.8" fill="#f2b2a3"></circle></g><g><circle stroke="#2a1308" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" cx="12" cy="53.68" r="10" fill="#b8402e"></circle><circle cx="9" cy="51.68" r="2" fill="#f2b2a3"></circle><circle cx="16" cy="56.68" r="1.8" fill="#f2b2a3"></circle></g><g><circle stroke="#2a1308" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" cx="26" cy="31.6" r="10" fill="#b8402e"></circle><circle cx="23" cy="29.6" r="2" fill="#f2b2a3"></circle><circle cx="30" cy="34.6" r="1.8" fill="#f2b2a3"></circle></g><line x1="0" y1="-86" x2="0" y2="86" stroke="#2a1308" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"></line></g></svg></div>
+    <div class="burger"><svg viewBox="0 0 220 200" aria-hidden="true" focusable="false"><g><ellipse cx="110" cy="190.5" rx="92" ry="9" fill="#2a130822"></ellipse><g class="art-layer"><path stroke="#2a1308" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#d97a22" d="M34 156.5 H186 Q188 178.5 168 180.5 H52 Q32 178.5 34 156.5 Z"></path></g><g class="art-layer"><g><rect stroke="#2a1308" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" x="28" y="134.5" width="164" height="22" rx="11" fill="#6b2a12"></rect><path d="M48 142.5 h14 M86 146.5 h18 M128 142.5 h16 M162 147.5 h10" stroke="#00000033" stroke-width="3" stroke-linecap="round"></path></g></g><g class="art-layer"><path stroke="#2a1308" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#fbbf24" d="M26 127.5 H194 L190 134.5 L176 134.5 L168 147.5 L160 134.5 L110 134.5 L102 149.5 L94 134.5 L62 134.5 L54 144.5 L46 134.5 L30 134.5 Z"></path></g><g class="art-layer"><g><path stroke="#2a1308" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#c2412d" d="M30 121.5 q12 -8 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t12 0 v6 q-12 8 -24 0 t-24 0 t-24 0 t-24 0 t-24 0 t-24 0 t-12 0 Z"></path><path d="M40 123.5 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#f5b3a6" stroke-width="2.5"></path></g></g><g class="art-layer"><g><ellipse stroke="#2a1308" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" cx="56" cy="111.5" rx="17" ry="5" fill="#f3e8ff"></ellipse><ellipse stroke="#2a1308" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" cx="92" cy="111.5" rx="17" ry="5" fill="#f3e8ff"></ellipse><ellipse stroke="#2a1308" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" cx="128" cy="111.5" rx="17" ry="5" fill="#f3e8ff"></ellipse><ellipse stroke="#2a1308" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" cx="164" cy="111.5" rx="17" ry="5" fill="#f3e8ff"></ellipse></g></g><g class="art-layer"><g><g><rect stroke="#2a1308" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" x="30" y="97.5" width="44" height="10" rx="5" fill="#e5483b"></rect><circle cx="44" cy="102.5" r="1.8" fill="#ffd2c8"></circle><circle cx="60" cy="102.5" r="1.8" fill="#ffd2c8"></circle></g><g><rect stroke="#2a1308" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" x="74" y="97.5" width="44" height="10" rx="5" fill="#e5483b"></rect><circle cx="88" cy="102.5" r="1.8" fill="#ffd2c8"></circle><circle cx="104" cy="102.5" r="1.8" fill="#ffd2c8"></circle></g><g><rect stroke="#2a1308" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" x="118" y="97.5" width="44" height="10" rx="5" fill="#e5483b"></rect><circle cx="132" cy="102.5" r="1.8" fill="#ffd2c8"></circle><circle cx="148" cy="102.5" r="1.8" fill="#ffd2c8"></circle></g><g><rect stroke="#2a1308" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" x="150" y="97.5" width="44" height="10" rx="5" fill="#e5483b"></rect><circle cx="164" cy="102.5" r="1.8" fill="#ffd2c8"></circle><circle cx="180" cy="102.5" r="1.8" fill="#ffd2c8"></circle></g></g></g><g class="art-layer"><path stroke="#2a1308" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#4caf50" d="M18 87.5 H202 V90.5 q-9 12 -18 0 q-9 12 -18 0 q-9 12 -18 0 q-9 12 -18 0 q-9 12 -18 0 q-9 12 -18 0 q-9 12 -18 0 q-9 12 -18 0 q-9 12 -18 0 q-9 12 -18 0 Z"></path></g><g class="art-layer"><path stroke="#2a1308" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#f3d6a0" d="M36 83.5 H184 V87.5 H150 q-4 10 -8 0 H96 q-4 12 -8 0 H62 q-4 8 -8 0 H36 Z"></path></g><g class="art-layer"><g><path stroke="#2a1308" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#d97a22" d="M30 83.5 Q26 35.5 110 31.5 Q194 35.5 190 83.5 Z"></path><path d="M60 49.5 Q84 39.5 108 40.5" fill="none" stroke="#f0a35a" stroke-width="6" stroke-linecap="round"></path><path d="M44 75.5 Q110 81.5 176 75.5" fill="none" stroke="#00000022" stroke-width="3"></path></g></g></g></svg></div>
+    <span class="sticker" style="left:70px;top:90px;transform:rotate(-4deg)">Do seu jeito</span>
+    <span class="sticker" style="right:60px;bottom:70px;transform:rotate(4deg);background:#fbbf24">Preço do servidor</span>
+  </div>
+</section>
+
+<!-- 2 Problema -->
+<section class="slide" data-notes="<b>Hiran · 0:45.</b> Cliente vê escolhas e preço; cozinha recebe a composição confirmada. Escopo local: uma hamburgueria e uma pizzaria de demonstração, com catálogo fixo.">
+  <span class="kicker">Problema e escopo</span>
+  <h2 class="title">Personalizar sem deixar o pedido ambíguo</h2>
+  <div class="trio">
+    <div class="card"><span class="tag">Cliente</span><h3>Escolhas claras</h3><p>O que pode escolher, o que está indisponível e quanto custa cada combinação.</p></div>
+    <div class="card"><span class="tag">Operação</span><h3>Pedido fiel</h3><p>Opções e observações chegam à cozinha sem redigitar o pedido.</p></div>
+    <div class="card"><span class="tag">MVP local</span><h3>Fluxo completo</h3><p>Catálogo, personalização, checkout simulado e acompanhamento até a entrega.</p></div>
+  </div>
+  <div class="foot"><img src="assets/larica-logo.png" alt=""><span>Uma hamburgueria e uma pizzaria de demonstração, com catálogo fixo</span></div>
+</section>
+
+<!-- 3 Perfis -->
+<section class="slide" data-notes="<b>Hiran · 0:45.</b> Cliente compra e acompanha; restaurante prepara; entregador confirma retirada e entrega. Os três veem o mesmo pedido.">
+  <span class="kicker">Perfis e fluxo</span>
+  <h2 class="title">Três perfis, um pedido</h2>
+  <div class="flow trio" style="display:grid">
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2a1308" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 2h3l2.7 12.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></div><span class="tag">Compra</span><h3>Cliente</h3><p>Personaliza, confirma e acompanha o pedido.</p></div>
+    <div class="arrow"><svg viewBox="0 0 70 40"><path d="M4 20h56M44 6l16 14-16 14" fill="none" stroke="#2a1308" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="card"><div class="icon" style="background:#fde68a"><svg viewBox="0 0 24 24" fill="none" stroke="#2a1308" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.46.32-.85.74-1.03A4 4 0 0 0 16 6a4 4 0 0 0-8 0 4 4 0 0 0-2.74 7.62c.42.18.74.57.74 1.03V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/></svg></div><span class="tag">Preparo</span><h3>Restaurante</h3><p>Lê a composição e avança o preparo.</p></div>
+    <div class="arrow"><svg viewBox="0 0 70 40"><path d="M4 20h56M44 6l16 14-16 14" fill="none" stroke="#2a1308" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="card"><div class="icon" style="background:#bfe8cc"><svg viewBox="0 0 24 24" fill="none" stroke="#2a1308" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></div><span class="tag">Entrega</span><h3>Entregador</h3><p>Confirma a retirada e a entrega.</p></div>
+  </div>
+  <div class="foot"><img src="assets/larica-logo.png" alt=""><span>Sem login: os painéis separam as ações só na interface</span></div>
+</section>
+
+<!-- 4 Arquitetura -->
+<section class="slide" data-notes="<b>Luan · 0:50.</b> React e Vite na interface; HTTP em Fastify com Zod e Swagger; serviços coordenam, domínio valida e calcula, repositórios isolam os arquivos JSON.">
+  <span class="kicker">Arquitetura</span>
+  <h2 class="title">Da interface ao JSON local</h2>
+  <div class="layers">
+    <div class="layer"><span class="name">Web</span><span class="tech">React + Vite</span><p>Telas e chamadas HTTP. Não calcula preço.</p><span class="hop">›</span></div>
+    <div class="layer"><span class="name">API</span><span class="tech">Fastify + Zod</span><p>Rotas e validação. Swagger para explorar o contrato.</p><span class="hop">›</span></div>
+    <div class="layer"><span class="name">Regras</span><span class="tech">Serviços + domínio</span><p>Serviços coordenam o fluxo. O domínio valida, calcula e controla estados.</p><span class="hop">›</span></div>
+    <div class="layer"><span class="name">Dados</span><span class="tech">Repositórios</span><p>Separam o fluxo dos arquivos JSON locais.</p></div>
+  </div>
+  <div class="foot"><img src="assets/larica-logo.png" alt=""><span>Trocar o armazenamento não muda o cálculo da pizza</span></div>
+</section>
+
+<!-- 5 OO -->
+<section class="slide" data-notes="<b>Luan · 1:00.</b> Interface, herança e polimorfismo em produtos: Produto implementa ProdutoPersonalizavel; Hamburguer e Pizza calculam de formas diferentes. Encapsulamento no Pedido. Strategy no pagamento simulado e Repository na persistência.">
+  <span class="kicker">Orientação a objetos</span>
+  <h2 class="title" style="font-size:80px">A mesma interface, duas regras de preço</h2>
+  <div class="oo-grid">
+    <div class="uml">
+      <div class="cls uml-top"><header><small>«interface»</small>ProdutoPersonalizavel</header><div>validarSelecao(sel)<br>calcularPreco(sel): int</div></div>
+      <div class="cls uml-mid"><header><small>«abstract» implementa</small>Produto</header><div>-precoBase: int<br>-disponivel: boolean</div></div>
+      <div class="cls"><header><small>herda de Produto</small>Hamburguer</header><div class="rule">base + adicionais<br>retirar não dá desconto</div></div>
+      <div class="cls"><header><small>herda de Produto</small>Pizza</header><div class="rule">tamanho + sabor mais caro<br>+ borda + adicionais</div></div>
+    </div>
+    <div class="oo-points">
+      <div class="card"><h3>Encapsulamento</h3><p><code>Pedido</code> controla a transição de status. <code>ItemPedido</code> guarda o snapshot da compra.</p></div>
+      <div class="card"><h3>Strategy</h3><p><code>PagamentoStrategy</code>: Pix, cartão e dinheiro, todos simulados.</p></div>
+      <div class="card"><h3>Repository</h3><p><code>PedidoRepository</code> separa a persistência do domínio.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 Preço interativo -->
+<section class="slide" id="s-price" data-notes="<b>Luan · 1:00.</b> Clique nas opções. Clássico: R$ 25 + R$ 3 + R$ 5 = R$ 33; com entrega, R$ 39. Pizza M sem recheio: R$ 28 + o maior entre R$ 12 e R$ 18 = R$ 46; com entrega, R$ 52. São pedidos separados. Tente um terceiro sabor para mostrar o bloqueio. Esta tela só ilustra a regra; no app, quem calcula é a API.">
+  <span class="kicker">Regras de preço · interativo</span>
+  <h2 class="title">O servidor calcula em centavos</h2>
+  <div class="price-wrap">
+    <div>
+      <div class="tabs" role="group" aria-label="Produto"><button data-tab="burger" aria-pressed="true">Hambúrguer Clássico</button><button data-tab="pizza" aria-pressed="false">Monte sua pizza</button></div>
+      <div class="opts" id="opts"></div>
+    </div>
+    <div class="card receipt" aria-live="polite">
+      <div id="lines"></div>
+      <div class="alert" id="price-alert" hidden></div>
+      <hr>
+      <div class="total"><span>Item</span><strong id="total">R$ 33</strong></div>
+      <div class="with-fee" id="fee">R$ 39 com taxa de R$ 6</div>
+    </div>
+  </div>
+  <div class="foot"><img src="assets/larica-logo.png" alt=""><span>Ilustração da regra do domínio. No app, o valor vem de POST /carrinho/validar</span></div>
+</section>
+
+<!-- 7 Estados interativo -->
+<section class="slide" id="s-states" data-notes="<b>Hiran · 0:40.</b> Clique em Avançar para seguir a sequência. Clique em um estado fora de ordem para mostrar o HTTP 409. O pedido preserva nomes, opções e preços (snapshot).">
+  <span class="kicker">Pedido e estados · interativo</span>
+  <h2 class="title" style="font-size:80px">O pedido só avança um estado por vez</h2>
+  <div class="states" id="states"></div>
+  <div class="state-out"><div class="http ok" id="http">PATCH /pedidos/:id/status → 200 RECEBIDO</div><div class="state-actions"><button class="btn" id="advance">Avançar</button><button class="btn ghost" id="reset">Reiniciar</button></div></div>
+  <div class="foot"><img src="assets/larica-logo.png" alt=""><span>Sem pular nem voltar. O histórico preserva nomes, opções e preços</span></div>
+</section>
+
+<!-- 8 Testes -->
+<section class="slide dark" data-notes="<b>Luan · 0:50.</b> Em 25/11/2026: 23 testes de API, 114 verificações expect e 3 cenários E2E, sem falhas registradas. API: T01 a T16, regras, snapshot e persistência. E2E: pedido completo, teclado e modal de pizza em quatro larguras.">
+  <span class="kicker">Testes</span>
+  <h2 class="title">O que foi verificado</h2>
+  <div class="stats">
+    <div class="card stat" style="color:var(--ink)"><strong>23</strong><span>testes da API</span><p>T01 a T16, regras de negócio, snapshot e persistência.</p></div>
+    <div class="card stat" style="color:var(--ink)"><strong>114</strong><span>verificações expect</span><p>Preço em centavos, estados e erros HTTP.</p></div>
+    <div class="card stat" style="color:var(--ink)"><strong>3</strong><span>cenários E2E</span><p>Pedido completo, teclado e modal de pizza em quatro larguras.</p></div>
+  </div>
+  <div class="foot"><span></span><span>Sem falhas registradas em 25/11/2026</span></div>
+</section>
+
+<!-- 10 Vídeo -->
+<section class="slide dark" id="s-video" data-notes="<b>Luan e Hiran · 2:00.</b> Narrar por cima: cliente, restaurante, entregas. Pausar no preço e no erro do terceiro sabor. Vídeo gravado com dados temporários: hambúrguer com queijo e bacon (R$ 33, total R$ 39), pizza meio a meio R$ 46, bloqueio do terceiro sabor, restaurante e entregador até ENTREGUE. Espaço e setas trocam de slide; use os controles do vídeo para pausar.">
+  <span class="kicker">Demonstração do app</span>
+  <div class="video-frame"><video id="demo" src="demo.webm" controls muted preload="metadata"></video></div>
+</section>
+
+<!-- 11 Limites -->
+<section class="slide" data-notes="<b>Hiran · 0:40.</b> Deixar claros os limites locais e propor autenticação, banco relacional e gestão de catálogo. Abrir para perguntas.">
+  <span class="kicker">Limites e próximos passos</span>
+  <h2 class="title">O que falta para sair da demonstração</h2>
+  <div class="two">
+    <div class="card"><span class="kicker">Hoje</span><h3>Demonstração local</h3><ul><li>Catálogo fixo e pedidos em JSON</li><li>Perfis sem controle de acesso</li><li>Pix, cartão e dinheiro simulados</li><li>Sem GPS</li></ul></div>
+    <div class="card later"><span class="kicker">Depois</span><h3>Evolução proposta</h3><ul><li>Autenticar e autorizar os perfis</li><li>Avaliar um banco relacional</li><li>Permitir gerir o catálogo</li></ul></div>
+  </div>
+  <div class="thanks"><strong>Perguntas?</strong><img src="assets/larica-logo.png" alt="Larica" style="width:440px"></div>
+</section>
+
+</div></div>
+<div id="progress"></div>
+<div id="notes" aria-live="polite"></div>
+<div id="hud"><button id="prev" aria-label="Slide anterior">‹</button><span id="counter">1 / 10</span><button id="next" aria-label="Próximo slide">›</button><button id="btn-notes">N notas</button><button id="btn-fs">F tela cheia</button></div>
+<script>
+(() => {
+  const stage = document.getElementById('stage');
+  const slides = [...document.querySelectorAll('.slide')];
+  const counter = document.getElementById('counter');
+  const notes = document.getElementById('notes');
+  const progress = document.getElementById('progress');
+  let index = 0;
+  const fromHash = parseInt(location.hash.slice(1), 10);
+  if (fromHash >= 1 && fromHash <= slides.length) index = fromHash - 1;
+
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  function show(n) {
+    index = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, i) => s.classList.toggle('active', i === index));
+    counter.textContent = `${index + 1} / ${slides.length}`;
+    progress.style.width = `${((index + 1) / slides.length) * 100}%`;
+    notes.innerHTML = slides[index].dataset.notes || '';
+    history.replaceState(null, '', `#${index + 1}`);
+    const id = slides[index].id;
+    const video = document.getElementById('demo');
+    if (id === 's-video') { video.currentTime = 0; video.play().catch(() => {}); } else video.pause();
+  }
+  const interactive = el => el.closest('button, input, select, textarea, video, iframe, a');
+  document.addEventListener('keydown', e => {
+    if (e.target.closest && e.target.closest('input, textarea')) return;
+    const k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !interactive(e.target))) { e.preventDefault(); show(index + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); show(index - 1); }
+    else if (k === 'Home') show(0);
+    else if (k === 'End') show(slides.length - 1);
+    else if (k === 'f' || k === 'F') toggleFs();
+    else if (k === 'n' || k === 'N') notes.classList.toggle('show');
+  });
+  function toggleFs() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); }
+  document.addEventListener('fullscreenchange', () => document.body.classList.toggle('fs', !!document.fullscreenElement));
+  document.getElementById('prev').onclick = () => show(index - 1);
+  document.getElementById('next').onclick = () => show(index + 1);
+  document.getElementById('btn-notes').onclick = () => notes.classList.toggle('show');
+  document.getElementById('btn-fs').onclick = toggleFs;
+  addEventListener('resize', fit);
+
+  // Preço interativo (ilustração da regra; valores em centavos)
+  const brl = c => 'R$ ' + (c / 100).toLocaleString('pt-BR', { minimumFractionDigits: c % 100 ? 2 : 0 });
+  const data = {
+    burger: { groups: [['Adicionais', 'multi', 3, [['Queijo', 300], ['Bacon', 500], ['Ovo', 300]]], ['Retirar', 'multi', 9, [['Alface', 0], ['Tomate', 0], ['Cebola', 0]]]], pick: { Adicionais: ['Queijo', 'Bacon'], Retirar: ['Alface'] } },
+    pizza: { groups: [['Tamanho', 'one', 1, [['P', 2000], ['M', 2800], ['G', 3600]]], ['Sabores', 'multi', 2, [['Marguerita', 1200], ['Calabresa', 1400], ['Frango com catupiry', 1600], ['Quatro queijos', 1800]]], ['Borda', 'one', 1, [['Sem recheio', 0], ['Catupiry', 800]]]], pick: { Tamanho: ['M'], Sabores: ['Marguerita', 'Quatro queijos'], Borda: ['Sem recheio'] } }
+  };
+  let tab = 'burger'; let pick = structuredClone(data.burger.pick); let alertMsg = '';
+  const optsEl = document.getElementById('opts'); const linesEl = document.getElementById('lines');
+  function renderPrice() {
+    const d = data[tab];
+    optsEl.innerHTML = '';
+    for (const [name, mode, max, items] of d.groups) {
+      const row = document.createElement('div'); row.className = 'opt-row';
+      row.innerHTML = `<span>${name}</span>`;
+      for (const [label, cents] of items) {
+        const b = document.createElement('button'); b.className = 'opt'; b.type = 'button';
+        const on = (pick[name] || []).includes(label);
+        b.setAttribute('aria-pressed', on);
+        b.innerHTML = `${name === 'Retirar' ? (on ? 'Sem ' : 'Com ') : ''}${label}${cents ? `<small>+ ${brl(cents)}</small>` : ''}`;
+        b.onclick = () => {
+          const cur = pick[name] || [];
+          alertMsg = '';
+          if (on) pick[name] = mode === 'one' ? cur : cur.filter(x => x !== label);
+          else if (mode === 'one') pick[name] = [label];
+          else if (cur.length >= max) alertMsg = name === 'Sabores' ? 'Pizza pode ter no máximo 2 sabores. Remova um sabor para escolher outro.' : `Até ${max} adicionais.`;
+          else pick[name] = [...cur, label];
+          renderPrice();
+        };
+        row.appendChild(b);
+      }
+      optsEl.appendChild(row);
+    }
+    const lines = []; let total = 0;
+    const val = (g, l) => data[tab].groups.find(x => x[0] === g)[3].find(x => x[0] === l)[1];
+    if (tab === 'burger') {
+      lines.push(['Clássico (base)', 2500]); total += 2500;
+      for (const a of pick.Adicionais) { lines.push([a, val('Adicionais', a)]); total += val('Adicionais', a); }
+      for (const r of pick.Retirar) lines.push([`Sem ${r}`, 0]);
+    } else {
+      const size = pick.Tamanho[0]; lines.push([`Tamanho ${size}`, val('Tamanho', size)]); total += val('Tamanho', size);
+      if (pick.Sabores.length) {
+        const prices = pick.Sabores.map(s => val('Sabores', s)); const max = Math.max(...prices);
+        const top = pick.Sabores[prices.indexOf(max)];
+        lines.push([pick.Sabores.length === 2 ? `Maior sabor: ${top}` : top, max, true]); total += max;
+      }
+      const borda = pick.Borda[0]; lines.push([`Borda ${borda.toLowerCase()}`, val('Borda', borda)]); total += val('Borda', borda);
+    }
+    linesEl.innerHTML = lines.map(([l, c, m]) => `<div class="line${m ? ' max' : ''}"><span>${l}</span><span>${c ? '+ ' + brl(c) : 'R$ 0'}</span></div>`).join('');
+    const al = document.getElementById('price-alert'); al.hidden = !alertMsg; al.textContent = alertMsg;
+    const noFlavor = tab === 'pizza' && !pick.Sabores.length;
+    document.getElementById('total').textContent = noFlavor ? '—' : brl(total);
+    document.getElementById('fee').textContent = noFlavor ? 'Escolha ao menos 1 sabor' : `${brl(total + 600)} com taxa de R$ 6`;
+  }
+  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+    tab = b.dataset.tab; pick = structuredClone(data[tab].pick); alertMsg = '';
+    document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    renderPrice();
+  });
+  renderPrice();
+
+  // Estados interativos
+  const states = [['RECEBIDO', 'Pedido recebido'], ['EM_PREPARO', 'Em preparo'], ['PRONTO', 'Pronto para retirada'], ['SAIU_PARA_ENTREGA', 'Saiu para entrega'], ['ENTREGUE', 'Entregue']];
+  let cur = 0; const statesEl = document.getElementById('states'); const http = document.getElementById('http');
+  function renderStates() {
+    statesEl.innerHTML = '';
+    states.forEach(([code, label], i) => {
+      const b = document.createElement('button'); b.type = 'button';
+      b.className = `state${i < cur ? ' done' : ''}${i === cur ? ' current' : ''}`;
+      b.innerHTML = `<b>${i + 1}</b><span>${label}</span>`;
+      b.onclick = () => tryGo(i);
+      statesEl.appendChild(b);
+    });
+  }
+  function tryGo(i) {
+    if (i === cur + 1) { cur = i; http.className = 'http ok'; http.textContent = `PATCH /pedidos/:id/status → 200 ${states[cur][0]}`; }
+    else if (i !== cur) { http.className = 'http err'; http.textContent = `PATCH ${states[i][0]} → 409 ${i < cur ? 'não pode voltar' : 'não pode pular etapas'}`; }
+    renderStates();
+  }
+  document.getElementById('advance').onclick = () => { if (cur < states.length - 1) tryGo(cur + 1); else { http.className = 'http err'; http.textContent = 'ENTREGUE é o último estado → 409'; } };
+  document.getElementById('reset').onclick = () => { cur = 0; http.className = 'http ok'; http.textContent = 'PATCH /pedidos/:id/status → 200 RECEBIDO'; renderStates(); };
+  renderStates();
+
+  document.fonts.ready.then(fit); fit(); show(index);
+})();
+</script>
+</body>
+</html>

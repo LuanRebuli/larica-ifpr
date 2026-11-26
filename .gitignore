@@ -1,0 +1,13 @@
+node_modules/
+.env
+dist/
+coverage/
+*.log
+apps/api/data/pedidos.json
+!apps/api/data/pedidos.example.json
+/test-results/
+/playwright-report/
+entrega/.larica-work/
+entrega/*.zip
+*.tsbuildinfo
+.eslintcache

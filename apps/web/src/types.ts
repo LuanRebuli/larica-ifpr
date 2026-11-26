@@ -1,0 +1,16 @@
+﻿import { z } from 'zod';
+const cents = z.number().int().nonnegative();
+export const restaurantSchema = z.object({ id: z.string(), nome: z.string(), tipo: z.enum(['HAMBURGUERIA', 'PIZZARIA']) });
+export const optionSchema = z.object({ id: z.string(), produtoId: z.string(), grupo: z.string(), nome: z.string(), acrescimo: cents, disponivel: z.boolean(), removido: z.boolean().optional() });
+export const productSchema = z.object({ id: z.string(), restauranteId: z.string(), nome: z.string(), tipo: z.enum(['HAMBURGUER', 'PIZZA']), disponivel: z.boolean(), precoBase: cents, precoInicial: cents, opcoes: z.array(optionSchema) });
+export const entrySchema = z.object({ produtoId: z.string().min(1), quantidade: z.number().int().min(1), observacao: z.string().max(100).optional(), opcoes: z.array(z.string()) });
+export const cartValidationSchema = z.object({ itens: z.array(z.object({ produtoId: z.string(), nome: z.string(), quantidade: z.number().int(), observacao: z.string(), opcoes: z.array(optionSchema), precoUnitario: cents, subtotal: cents })), subtotal: cents, taxaEntrega: cents, total: cents, erros: z.array(z.object({ indice: z.number().int(), produtoId: z.string().optional(), codigo: z.string(), mensagem: z.string() })) });
+export const orderSchema = z.object({ id: z.string(), itens: z.array(z.object({ id: z.string(), produtoId: z.string(), nomeSnapshot: z.string(), opcoesSnapshot: z.array(optionSchema), quantidade: z.number().int(), observacao: z.string(), precoUnitario: cents })), endereco: z.string(), pagamento: z.enum(['PIX', 'CARTAO', 'DINHEIRO']), subtotal: cents, taxaEntrega: cents, total: cents, status: z.enum(['RECEBIDO', 'EM_PREPARO', 'PRONTO', 'SAIU_PARA_ENTREGA', 'ENTREGUE']), criadoEm: z.string().datetime(), pagamentoSimulado: z.literal(true), resultadoPagamento: z.literal('APROVADO') });
+export type Restaurant = z.infer<typeof restaurantSchema>;
+export type Option = z.infer<typeof optionSchema>;
+export type Product = z.infer<typeof productSchema>;
+export type Entry = z.infer<typeof entrySchema>;
+export type CartItem = Entry & { key: string };
+export type CartValidation = z.infer<typeof cartValidationSchema>;
+export type Order = z.infer<typeof orderSchema>;
+export const money = (value: number) => (value / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });

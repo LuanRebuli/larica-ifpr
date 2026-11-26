@@ -1,0 +1,7 @@
+flowchart TD
+  HTTP["Cliente HTTP / futura interface"] --> APP["Fastify: app.ts"]
+  APP --> ROUTES["routes/index.ts + schemas.ts"]
+  ROUTES --> SERVICES["Services"]
+  SERVICES --> DOMAIN["Domain"]
+  SERVICES --> REPOS["Repositories"]
+  REPOS --> JSON["JSON local"]

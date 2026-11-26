@@ -1,0 +1,33 @@
+{
+  "name": "larica",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "bun run --cwd apps/api dev",
+    "test": "bun test apps/api/src/tests",
+    "typecheck": "bun run --cwd apps/api typecheck && bun run --cwd apps/web typecheck",
+    "dev:api": "bun run --cwd apps/api dev",
+    "dev:web": "bun run --cwd apps/web dev",
+    "build": "bun run --cwd apps/web build",
+    "lint:fast": "eslint apps --cache",
+    "lint": "eslint apps --max-warnings 0",
+    "test:e2e": "playwright test",
+    "verify": "bun run lint && bun run typecheck && bun test apps/api/src/tests && bun run build && bun run test:e2e"
+  },
+  "packageManager": "bun@1.4.5",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "eslint": "^10.15.0",
+    "marked": "^18.3.0",
+    "typescript-eslint": "^8.74.0"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "pdfjs-dist": "^6.5.438",
+    "pptxgenjs": "^4.0.1",
+    "sharp": "^0.35.5"
+  }
+}
