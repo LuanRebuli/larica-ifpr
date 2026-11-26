@@ -158,7 +158,13 @@ h2.title { font-size: 92px; font-weight: 900; line-height: 1; letter-spacing: -0
 .steps li b { display: block; font-size: 20px; letter-spacing: .08em; text-transform: uppercase; color: var(--orange-dark); }
 .steps { margin: 0; padding: 0; }
 video { display: block; width: 100%; height: 100%; background: #000; object-fit: contain; }
-.video-frame { margin: 36px auto 0; width: 1500px; height: 844px; border: 3px solid var(--outline); border-radius: 28px; overflow: hidden; box-shadow: 0 8px 0 var(--outline); background: #000; }
+.video-frame { flex: none; margin: 24px auto 0; width: 1270px; height: 714px; cursor: pointer; border: 3px solid var(--outline); border-radius: 28px; overflow: hidden; box-shadow: 0 8px 0 var(--outline); background: #000; }
+
+.vbar { flex: none; width: 1270px; margin: 20px auto 0; display: flex; align-items: center; gap: 24px; }
+.vplay { font: inherit; font-size: 26px; font-weight: 900; width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--yellow); background: transparent; color: var(--yellow); cursor: pointer; flex: none; }
+.vtrack { flex: 1; height: 14px; border-radius: 999px; background: #5a3a26; cursor: pointer; position: relative; overflow: hidden; }
+.vtrack i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--orange); }
+.vtime { font: 800 26px ui-monospace, Consolas, monospace; color: #f3dcc7; min-width: 170px; text-align: right; }
 
 /* Limites */
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 56px; }
@@ -436,9 +442,10 @@ video { display: block; width: 100%; height: 100%; background: #000; object-fit:
   </table>
 </section>
 
-<section class="slide dark" id="s-video" data-notes="<b>Luan e Hiran.</b> Narrar por cima: cliente, restaurante, entregas. Pausar no preço e no erro do terceiro sabor. Vídeo gravado com dados temporários: hambúrguer com queijo e bacon (R$ 33, total R$ 39), pizza meio a meio R$ 46, bloqueio do terceiro sabor, restaurante e entregador até ENTREGUE. Espaço e setas trocam de slide; use os controles do vídeo para pausar.">
+<section class="slide dark" id="s-video" data-notes="<b>Luan e Hiran.</b> Narrar por cima: cliente, restaurante, entregas. Pausar no preço e no erro do terceiro sabor. Vídeo gravado com dados temporários: hambúrguer com queijo e bacon (R$ 33, total R$ 39), pizza meio a meio R$ 46, bloqueio do terceiro sabor, restaurante e entregador até ENTREGUE. Espaço e setas trocam de slide; clique no vídeo ou aperte K para pausar; clique na barra para voltar um trecho.">
   <span class="kicker">Demonstração do app</span>
-  <div class="video-frame"><video id="demo" src="demo.webm" controls muted preload="metadata"></video></div>
+  <div class="video-frame"><video id="demo" src="demo.webm" muted playsinline preload="auto"></video></div>
+  <div class="vbar"><button type="button" class="vplay" id="vplay" aria-label="Pausar ou continuar">❚❚</button><div class="vtrack" id="vtrack" role="slider" aria-label="Posição do vídeo" tabindex="0"><i id="vfill"></i></div><span class="vtime" id="vtime">0:00 / 1:16</span></div>
 </section>
 
 <!-- 11 Limites -->
@@ -706,6 +713,20 @@ constructor(catalogo: ProdutoRepository,
     bugsEl.appendChild(b);
   });
   document.getElementById('t-all').onclick = () => bugsEl.querySelectorAll('.bug').forEach(b => b.classList.add('open'));
+
+  // Vídeo com controles próprios (os nativos cobriam a legenda gravada)
+  const vid = document.getElementById('demo');
+  const vplay = document.getElementById('vplay'), vtrack = document.getElementById('vtrack'), vfill = document.getElementById('vfill'), vtime = document.getElementById('vtime');
+  const mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+  let vdur = 75.8;
+  vid.addEventListener('loadedmetadata', () => { if (isFinite(vid.duration)) vdur = vid.duration; });
+  const vsync = () => { vfill.style.width = `${Math.min(100, (vid.currentTime / vdur) * 100)}%`; vtime.textContent = `${mmss(vid.currentTime)} / ${mmss(vdur)}`; vplay.textContent = vid.paused ? '▶' : '❚❚'; };
+  ['timeupdate', 'play', 'pause', 'ended'].forEach(ev => vid.addEventListener(ev, vsync));
+  const vtoggle = () => { if (vid.paused) vid.play().catch(() => {}); else vid.pause(); };
+  vid.onclick = vtoggle; vplay.onclick = vtoggle;
+  vtrack.onclick = e => { const r = vtrack.getBoundingClientRect(); vid.currentTime = ((e.clientX - r.left) / r.width) * vdur; };
+  vtrack.onkeydown = e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.stopPropagation(); e.preventDefault(); vid.currentTime = Math.max(0, vid.currentTime + (e.key === 'ArrowRight' ? 5 : -5)); } };
+  document.addEventListener('keydown', e => { if ((e.key === 'k' || e.key === 'K') && slides[index].id === 's-video') vtoggle(); });
 
   document.fonts.ready.then(fit); fit(); show(index);
 })();
