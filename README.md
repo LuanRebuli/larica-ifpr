@@ -12,7 +12,7 @@ Delivery acadêmico de hambúrgueres e pizzas personalizáveis. O cliente monta 
 
 ## Apresentação
 
-No Windows, `iniciar-apresentacao.cmd` sobe a API e a interface e abre a [apresentação](entrega/apresentacao/index.html) (setas ou espaço, F tela cheia, N notas). Ela traz o app ao vivo, um slide de preço e um de estados interativos e o [vídeo da demonstração](entrega/apresentacao/demo.webm), regravável com `bun scripts/gravar-demo.ts`.
+No Windows, `iniciar-apresentacao.cmd` sobe a API e a interface e abre a [apresentação](entrega/apresentacao/index.html) (setas ou espaço, F tela cheia, N notas). Ela tem cinco slides interativos: diagramas da documentação que ampliam com um clique, conceitos de orientação a objetos com o trecho de código e o teste de cada um, cálculo de preço, estados do pedido e os problemas que os testes encontraram. Fecha com o [vídeo da demonstração](entrega/apresentacao/demo.webm), regravável com `bun scripts/gravar-demo.ts`.
 
 ## Capturas
 
@@ -55,6 +55,20 @@ O gate roda lint, checagem de tipos, testes de API, build e E2E. Para rodar sepa
 
 O [relatório de 25/11/2026](docs/RELATORIO-TESTES.md) registra 23 testes de API, 114 verificações `expect` e três cenários E2E, sem falhas.
 
+### Problemas que os testes encontraram
+
+Os testes acharam defeitos reais durante o desenvolvimento. Todos foram corrigidos antes da execução final.
+
+| Problema | Teste que pegou | Correção |
+| --- | --- | --- |
+| A resposta do carrinho saía sem o nome e o preço das opções | Resposta do carrinho preserva os dados das opções | A conversão para JSON copia todos os campos da opção |
+| JSON malformado ou corpo vazio gerava HTTP 500 | JSON malformado ou corpo ausente retornam 400 | O Zod valida a entrada e o erro volta como 400, com mensagem |
+| `"quantidade": "2"` era aceita por conversão automática | Rejeita quantidades não numéricas | Contrato estrito: só inteiro positivo |
+| Sabor repetido não devolvia o código de erro esperado | T12 e T13 | A pizza responde `SABORES_INVALIDOS` |
+| O Swagger não listava as rotas | OpenAPI documenta as sete rotas | Esquemas registrados em cada rota |
+| No celular de 360 px a página rolava para o lado | E2E em 360, 390, 768 e 1280 px | Layout ajustado até não haver rolagem horizontal |
+| O E2E falhava às vezes na primeira execução | Execuções repetidas do E2E | O teste passou a usar o build de produção (`vite preview`) |
+
 ## Stack e arquitetura
 
 - **Web:** React, TypeScript, Vite e Zod.
@@ -63,6 +77,21 @@ O [relatório de 25/11/2026](docs/RELATORIO-TESTES.md) registra 23 testes de API
 - **Testes:** Bun e `Fastify.inject` na API; Playwright no navegador.
 
 A web consome a API HTTP. As **rotas** validam os dados de entrada; os **serviços** coordenam o fluxo; o **domínio** concentra as regras; os **repositórios** separam leitura e gravação da lógica de negócio. `Hamburguer` e `Pizza` herdam de `Produto` e calculam seus preços de formas diferentes. `PagamentoStrategy` organiza as formas de pagamento simulado, e `PedidoRepository` separa o pedido do armazenamento em JSON. Veja os [diagramas](docs/DIAGRAMAS.md).
+
+## Orientação a objetos no código
+
+Arquivos em `apps/api/src`. Cada conceito tem um teste que comprova o comportamento.
+
+| Conceito | Onde | Como aparece | Teste que comprova |
+| --- | --- | --- | --- |
+| Interface | `domain/ProdutoPersonalizavel.ts` | Contrato de todo produto: `validarSelecao`, `calcularPreco`, `criarSnapshotOpcoes` | T03 |
+| Classe abstrata | `domain/Produto.ts` | `Produto` implementa a interface, recusa produto indisponível e opção repetida, e deixa `calcularPreco` abstrato | T11 |
+| Herança | `domain/Hamburguer.ts`, `domain/Pizza.ts` | As duas estendem `Produto`; `criarProduto` (fábrica) escolhe qual criar | T12 e T13 |
+| Polimorfismo | `services/pedidoService.ts` | O serviço chama `produto.calcularPreco(...)` sem saber o tipo; o hambúrguer soma adicionais e a pizza cobra o maior sabor | T01, T04 e T05 |
+| Encapsulamento | `domain/Pedido.ts` | `_status` é privado e só muda por `avancarStatus`, um passo por vez (HTTP 409 se não) | T09 e T16 |
+| Composição | `domain/ItemPedido.ts` | `Pedido` tem `ItemPedido`; cada item guarda cópia de nome, opções e preço | T08 |
+| Strategy | `domain/Pagamento.ts` | `PagamentoStrategy` com `PixSimulado`, `CartaoSimulado` e `DinheiroSimulado` | T10 |
+| Repository e injeção | `repositories/`, `services/pedidoService.ts` | O serviço recebe `ProdutoRepository` e `PedidoRepository` pelo construtor; os testes usam um repositório em memória | Reinício e criações concorrentes |
 
 ## Regras de negócio
 
@@ -90,7 +119,22 @@ O projeto roda localmente, com catálogo fixo e persistência em JSON. Não há 
 
 ## Documentação
 
-- [Escopo e regras](docs/ESCOPO.md) · [Contrato HTTP](apps/api/CONTRACT.md) · [Glossário](CONTEXT.md)
-- [Planejamento](docs/PLANEJAMENTO.md) · [Diagramas](docs/DIAGRAMAS.md) · [Identidade visual](DESIGN.md)
-- [Documentação final em PDF](entrega/larica-documentacao.pdf) (gerada com `bun scripts/gerar-documentacao.ts`) · [Manual de operação](docs/MANUAL-OPERACAO.md) · [Encerramento](docs/ENCERRAMENTO.md)
-- [Apresentação](entrega/apresentacao/index.html) · [Slides anteriores em PowerPoint](entrega/Larica-apresentacao.pptx) · [Roteiro da apresentação](docs/ROTEIRO-APRESENTACAO.md) · [Relatório de testes](docs/RELATORIO-TESTES.md)
+A documentação foi feita antes do código e continua no repositório. Os diagramas também aparecem no slide 4 da apresentação, ampliáveis com um clique.
+
+| Documento | O que tem |
+| --- | --- |
+| [Documentação final em PDF](entrega/larica-documentacao.pdf) | Tudo reunido para a entrega (gerada com `bun scripts/gerar-documentacao.ts`) |
+| [Planejamento](docs/PLANEJAMENTO.md) | Termo de abertura, escopo e fora do escopo, riscos, roteiro de aceitação e histórias de usuário |
+| [Escopo e regras](docs/ESCOPO.md) | Catálogo, regras de negócio, rotas HTTP e os testes obrigatórios T01 a T16 |
+| [Diagramas UML](docs/DIAGRAMAS.md) | Casos de uso, classes, sequência, estados e arquitetura |
+| [Contrato HTTP](apps/api/CONTRACT.md) | As sete rotas, corpos e códigos de erro; Swagger em `/docs` com a API rodando |
+| [Relatório de testes](docs/RELATORIO-TESTES.md) | Execução de 25/11/2026 e problemas corrigidos |
+| [Manual de operação](docs/MANUAL-OPERACAO.md) · [Encerramento](docs/ENCERRAMENTO.md) | Como rodar, o que foi entregue e o que falta |
+| [Glossário](CONTEXT.md) · [Identidade visual](DESIGN.md) | Termos do domínio e regras visuais |
+| [Roteiro](docs/ROTEIRO-APRESENTACAO.md) · [Guia de estudo](docs/GUIA-APRESENTACAO.md) | Ordem dos slides, falas e perguntas prováveis |
+
+| Casos de uso | Classes | Estados do pedido |
+| :---: | :---: | :---: |
+| <img src="docs/assets/casos-de-uso.png" alt="Diagrama de casos de uso" width="260"> | <img src="docs/assets/classes.png" alt="Diagrama de classes" width="260"> | <img src="docs/assets/estados.png" alt="Diagrama de estados" width="260"> |
+
+A [versão anterior em PowerPoint](entrega/Larica-apresentacao.pptx) fica só como reserva.

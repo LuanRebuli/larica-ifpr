@@ -42,11 +42,25 @@ Arquivos em `apps/api/src/domain`; o Repository fica em `apps/api/src/repositori
 | Herança | A filha reaproveita a mãe | `Hamburguer` e `Pizza` estendem `Produto` |
 | Polimorfismo | Mesma chamada, comportamento diferente | `calcularPreco` e `validarSelecao` |
 | Encapsulamento | O estado só muda pelo método que protege a regra | status privado, muda por `avancarStatus` |
+| Composição | Um objeto feito de outros | `Pedido` tem `ItemPedido`, que guarda cópia de nome e preço |
 | Factory | Um ponto decide qual classe criar | `criarProduto` em `FabricaProduto.ts` |
 | Strategy | Variações intercambiáveis de um comportamento | `PixSimulado`, `CartaoSimulado`, `DinheiroSimulado` |
 | Repository | Esconde onde os dados são guardados | `PedidoRepository` |
 
 Sobre o Strategy: hoje as três formas de pagamento se comportam igual (aprovam sem cobrar). A estrutura permite que cada uma ganhe regra própria.
+
+## Problemas que os testes pegaram (slide 11)
+
+São defeitos reais, todos corrigidos antes da execução final de 25/11/2026.
+
+| Problema | Correção |
+| --- | --- |
+| Carrinho devolvia as opções sem nome e preço | A conversão para JSON copia todos os campos |
+| JSON malformado gerava erro 500 | Zod valida e responde 400 com mensagem |
+| Quantidade "2" em texto era aceita | Só inteiro positivo |
+| Sabor repetido sem o código certo | Responde `SABORES_INVALIDOS` |
+| Swagger sem as rotas | Esquemas registrados em cada rota |
+| Página rolando para o lado em 360 px | Layout ajustado; o E2E testa 360, 390, 768 e 1280 px |
 
 ## Regras de negócio
 

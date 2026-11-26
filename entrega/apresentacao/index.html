@@ -193,6 +193,59 @@ video { display: block; width: 100%; height: 100%; background: #000; object-fit:
 .cmbox{border:3px solid #2b140a;border-radius:16px;background:#fffdfb;padding:18px 22px;font-size:25px;line-height:1.4;color:#111827}
 .cmbox b{display:block;font-size:30px}
 .cmbox.hl{background:#fde7c2}
+
+/* Documentação */
+.docs-wrap { display: grid; grid-template-columns: 600px 1fr; gap: 48px; margin-top: 34px; margin-bottom: 20px; flex: 1; min-height: 0; }
+.doc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.doc-list li { padding: 10px 20px; border-left: 8px solid var(--orange); background: var(--surface); border-radius: 0 16px 16px 0; }
+.doc-list b { display: block; font-size: 28px; font-weight: 900; }
+.doc-list span { font-size: 21px; font-weight: 700; color: var(--muted); line-height: 1.3; }
+.figs { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 22px; min-height: 0; }
+.figs button { font: inherit; display: flex; flex-direction: column; padding: 0; border: 3px solid var(--outline); border-radius: 20px; background: #fff; overflow: hidden; cursor: zoom-in; box-shadow: 0 6px 0 var(--outline); min-height: 0; transition: transform .15s; }
+.figs button:hover { transform: translateY(-4px); }
+.figs img { flex: 1; min-height: 0; width: 100%; object-fit: contain; padding: 12px; }
+.figs span { padding: 10px 16px; font-size: 24px; font-weight: 900; background: var(--panel-soft); border-top: 3px solid var(--outline); text-align: left; }
+.lightbox { position: absolute; inset: 0; z-index: 5; background: #fffdfbf5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 50px 80px; cursor: zoom-out; }
+.lightbox[hidden] { display: none; }
+.lightbox img { max-width: 100%; max-height: 920px; min-height: 0; object-fit: contain; }
+.lightbox span { font-size: 32px; font-weight: 900; }
+
+/* OO no código */
+.oo-x { display: grid; grid-template-columns: 470px 1fr; gap: 44px; margin-top: 34px; flex: 1; min-height: 0; }
+.oo-tabs { display: flex; flex-direction: column; gap: 12px; }
+.oo-tab { font: inherit; font-size: 30px; font-weight: 900; text-align: left; padding: 13px 22px; border-radius: 18px; border: 3px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; display: flex; align-items: center; gap: 16px; }
+.oo-tab i { font-style: normal; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--panel-soft); font-size: 22px; flex: none; }
+.oo-tab[aria-pressed='true'] { border-color: var(--outline); background: var(--orange-dark); color: #fff; box-shadow: 0 5px 0 var(--outline); }
+.oo-tab[aria-pressed='true'] i { background: #fff; color: var(--orange-dark); }
+.oo-panel { padding: 32px 40px; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.oo-panel h3 { font-size: 52px; font-weight: 900; letter-spacing: -0.02em; color: var(--orange-dark); }
+.oo-plain { font-size: 32px; font-weight: 800; line-height: 1.25; }
+.oo-where { font-size: 27px; font-weight: 600; color: var(--muted); line-height: 1.3; }
+.oo-code { margin-top: 6px; border-radius: 18px; background: #1f1109; color: #fde7c2; overflow: hidden; flex: 1; min-height: 0; }
+.oo-code span { display: block; padding: 8px 20px; background: #3a1d0d; color: var(--yellow); font: 800 20px ui-monospace, Consolas, monospace; }
+.oo-code pre { margin: 0; padding: 14px 22px; font: 600 22px/1.38 ui-monospace, Consolas, monospace; white-space: pre; }
+.oo-test { font-size: 26px; font-weight: 800; color: var(--green); }
+.oo-test b { display: inline-block; margin-right: 10px; padding: 2px 12px; border-radius: 999px; background: var(--green); color: #fff; font-size: 20px; letter-spacing: .05em; text-transform: uppercase; vertical-align: 3px; }
+
+/* Testes: problemas */
+.t-stats { display: flex; gap: 34px; align-items: center; margin-top: 20px; font-size: 28px; font-weight: 800; color: #f3dcc7; }
+.t-stats b { font-size: 52px; font-weight: 900; color: var(--yellow); margin-right: 6px; }
+.t-stats .btn { margin-left: auto; font-size: 24px; padding: 12px 24px; }
+.bugs { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 22px; margin-top: 22px; margin-bottom: 24px; flex: 1; min-height: 0; }
+.bug { font: inherit; text-align: left; color: var(--ink); background: var(--surface); border: 3px solid var(--outline); border-radius: 24px; padding: 22px 28px; display: flex; flex-direction: column; gap: 10px; cursor: pointer; box-shadow: 0 6px 0 #000; transition: background .2s; }
+.bug .b-tag { align-self: flex-start; font-size: 19px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; padding: 3px 12px; border-radius: 999px; background: #fdecea; color: var(--red); border: 2px solid var(--red); }
+.bug strong { font-size: 32px; font-weight: 900; line-height: 1.12; }
+.bug > p { font-size: 25px; font-weight: 600; color: var(--muted); line-height: 1.3; }
+.bug .b-fix { display: none; flex-direction: column; gap: 8px; }
+.bug .b-fix p { font-size: 23px; font-weight: 700; line-height: 1.3; }
+.bug .b-fix b { display: block; font-size: 18px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
+.bug.open { background: #eaf6ee; }
+.bug.open .b-tag { background: var(--green); color: #fff; border-color: var(--green); }
+.bug.open > p { display: none; }
+.bug.open .b-fix { display: flex; }
+.bug.open .b-tag::after { content: " resolvido"; }
+.bug .b-hint { margin-top: auto; font-style: normal; font-size: 22px; font-weight: 900; color: var(--orange-dark); }
+.bug.open .b-hint { display: none; }
 </style>
 </head>
 <body>
@@ -242,17 +295,29 @@ video { display: block; width: 100%; height: 100%; background: #000; object-fit:
 </section>
 
 <!-- 4 Arquitetura -->
-<section class="slide" data-notes="<b>Hiran.</b> A documentação veio antes do código; datas do cronograma planejado.">
-  <span class="kicker">Documentação e processo · cronograma planejado</span>
-  <h2 class="title">Primeiro documentar, depois construir</h2>
-  <table class="tk">
-    <tr><td>19/11</td><td>Escopo e contratos</td><td>Termo de abertura, requisitos, MVP e fora do escopo</td></tr>
-    <tr><td>20 e 21/11</td><td>Domínio</td><td>Catálogo, preço e personalização</td></tr>
-    <tr><td>22 e 23/11</td><td>Pedido</td><td>Carrinho, pedido, persistência e estados</td></tr>
-    <tr><td>24/11</td><td>Testes</td><td>Cenários T01 a T16, correções e diagramas</td></tr>
-    <tr><td>25/11</td><td>Entrega</td><td>Documentação, manuais, slides e vídeo</td></tr>
-  </table>
-  <p style="font-size:30px;margin-top:34px">No documento: 10 regras de negócio, 5 histórias de usuário, contratos da API e diagramas UML.</p>
+<section class="slide" id="s-docs" data-notes="<b>Hiran.</b> A documentação veio antes do código. Clique num diagrama para ampliar (clique de novo para fechar): casos de uso e classes são os melhores para mostrar. O cronograma é o planejado.">
+  <span class="kicker">Documentação · clique nos diagramas</span>
+  <h2 class="title" style="font-size:76px">Primeiro documentar, depois construir</h2>
+  <div class="docs-wrap">
+    <ul class="doc-list">
+      <li><b>Escopo e regras</b><span>Termo de abertura, requisitos, fora do MVP, 10 regras de negócio</span></li>
+      <li><b>Histórias de usuário</b><span>5 histórias, cada uma ligada às regras e aos testes</span></li>
+      <li><b>Contrato da API</b><span>7 rotas, erros HTTP e Swagger em /docs</span></li>
+      <li><b>Diagramas UML</b><span>Casos de uso, classes, sequência, estados e arquitetura</span></li>
+      <li><b>Plano e relatório de testes</b><span>T01 a T16 e o resultado da execução</span></li>
+      <li><b>Manual e encerramento</b><span>Como rodar, o que foi entregue e o que falta</span></li>
+    </ul>
+    <div class="figs" id="figs">
+      <button type="button" data-fig="casos-de-uso"><img src="assets/doc/casos-de-uso.png" alt=""><span>Casos de uso</span></button>
+      <button type="button" data-fig="classes"><img src="assets/doc/classes.png" alt=""><span>Classes</span></button>
+      <button type="button" data-fig="sequencia-pedido"><img src="assets/doc/sequencia-pedido.png" alt=""><span>Sequência do pedido</span></button>
+      <button type="button" data-fig="estados"><img src="assets/doc/estados.png" alt=""><span>Estados</span></button>
+      <button type="button" data-fig="arquitetura"><img src="assets/doc/arquitetura.png" alt=""><span>Arquitetura</span></button>
+      <button type="button" data-fig="cronograma-planejado"><img src="assets/doc/cronograma-planejado.png" alt=""><span>Cronograma planejado</span></button>
+    </div>
+  </div>
+  <div class="lightbox" id="lightbox" hidden><img alt=""><span></span></div>
+  <div class="foot"><img src="assets/larica-logo.png" alt=""><span>Tudo no repositório: README, pasta docs e o PDF da documentação</span></div>
 </section>
 
 <section class="slide" data-notes="<b>Hiran.</b> Dizer para que serve cada tecnologia.">
@@ -282,22 +347,20 @@ video { display: block; width: 100%; height: 100%; background: #000; object-fit:
 </section>
 
 <!-- 5 OO -->
-<section class="slide" data-notes="<b>Luan.</b> Interface, herança e polimorfismo em produtos: Produto implementa ProdutoPersonalizavel; Hamburguer e Pizza calculam de formas diferentes. Encapsulamento no Pedido. Strategy no pagamento simulado e Repository na persistência.">
-  <span class="kicker">Orientação a objetos</span>
-  <h2 class="title" style="font-size:80px">A mesma interface, duas regras de preço</h2>
-  <div class="oo-grid">
-    <div class="uml">
-      <div class="cls uml-top"><header><small>«interface»</small>ProdutoPersonalizavel</header><div>validarSelecao(sel)<br>calcularPreco(sel): int</div></div>
-      <div class="cls uml-mid"><header><small>«abstract» implementa</small>Produto</header><div>-precoBase: int<br>-disponivel: boolean</div></div>
-      <div class="cls"><header><small>herda de Produto</small>Hamburguer</header><div class="rule">base + adicionais<br>retirar não dá desconto</div></div>
-      <div class="cls"><header><small>herda de Produto</small>Pizza</header><div class="rule">tamanho + sabor mais caro<br>+ borda + adicionais</div></div>
-    </div>
-    <div class="oo-points">
-      <div class="card"><h3>Encapsulamento</h3><p><code>Pedido</code> controla a transição de status. <code>ItemPedido</code> guarda o snapshot da compra.</p></div>
-      <div class="card"><h3>Strategy</h3><p><code>PagamentoStrategy</code>: Pix, cartão e dinheiro, todos simulados.</p></div>
-      <div class="card"><h3>Repository</h3><p><code>PedidoRepository</code> separa a persistência do domínio.</p></div>
+<section class="slide" id="s-oo" data-notes="<b>Luan.</b> Clique em cada conceito, na ordem: Interface, Classe abstrata, Herança, Polimorfismo, Encapsulamento, Composição, Strategy, Repository. Para cada um: a frase de cima, onde está no Larica e o teste que comprova. Se faltar tempo, mostre só Polimorfismo e Encapsulamento.">
+  <span class="kicker">Orientação a objetos no código · clique nos conceitos</span>
+  <h2 class="title" style="font-size:76px">Cada conceito tem um lugar no código</h2>
+  <div class="oo-x">
+    <div class="oo-tabs" id="oo-tabs" role="group" aria-label="Conceitos"></div>
+    <div class="oo-panel card" aria-live="polite">
+      <h3 id="oo-name"></h3>
+      <p class="oo-plain" id="oo-plain"></p>
+      <p class="oo-where" id="oo-where"></p>
+      <div class="oo-code"><span id="oo-file"></span><pre id="oo-src"></pre></div>
+      <p class="oo-test" id="oo-test"></p>
     </div>
   </div>
+  <div class="foot"><img src="assets/larica-logo.png" alt=""><span>Trechos resumidos do código real, em apps/api/src</span></div>
 </section>
 
 <!-- 6 Preço interativo -->
@@ -352,15 +415,12 @@ video { display: block; width: 100%; height: 100%; background: #000; object-fit:
 </section>
 
 <!-- 8 Testes -->
-<section class="slide dark" data-notes="<b>Luan.</b> Em 25/11/2026: 23 testes de API, 114 verificações expect e 3 cenários E2E, sem falhas registradas. API: T01 a T16, regras, snapshot e persistência. E2E: pedido completo, teclado e modal de pizza em quatro larguras.">
-  <span class="kicker">Testes</span>
-  <h2 class="title">O que foi verificado</h2>
-  <div class="stats">
-    <div class="card stat" style="color:var(--ink)"><strong>23</strong><span>testes da API</span><p>T01 a T16, regras de negócio, snapshot e persistência.</p></div>
-    <div class="card stat" style="color:var(--ink)"><strong>114</strong><span>verificações expect</span><p>Preço em centavos, estados e erros HTTP.</p></div>
-    <div class="card stat" style="color:var(--ink)"><strong>3</strong><span>cenários E2E</span><p>Pedido completo, teclado e modal de pizza em quatro larguras.</p></div>
-  </div>
-  <div class="foot"><span></span><span>Sem falhas registradas em 25/11/2026</span></div>
+<section class="slide dark" id="s-tests" data-notes="<b>Luan.</b> Em 25/11/2026: 23 testes de API, 114 verificações e 3 cenários no navegador, sem falhas. Clique em cada cartão para virar: em cima o problema, embaixo o teste que pegou e a correção. Mostre dois ou três (sugestão: preço do cliente, HTTP 500 e tela de 360 px) e use Revelar todos.">
+  <span class="kicker">Testes · clique para ver a correção</span>
+  <h2 class="title" style="font-size:76px">Problemas que os testes pegaram</h2>
+  <div class="t-stats"><span><b>23</b> testes da API</span><span><b>114</b> verificações</span><span><b>3</b> cenários no navegador</span><span><b>0</b> falhas na execução final</span><button class="btn ghost" id="t-all" type="button">Revelar todos</button></div>
+  <div class="bugs" id="bugs"></div>
+  <div class="foot"><span></span><span>bun test na API · Playwright no navegador · relatório de 25/11/2026</span></div>
 </section>
 
 <!-- 10 Vídeo -->
@@ -417,6 +477,7 @@ video { display: block; width: 100%; height: 100%; background: #000; object-fit:
     counter.textContent = `${index + 1} / ${slides.length}`;
     progress.style.width = `${((index + 1) / slides.length) * 100}%`;
     notes.innerHTML = slides[index].dataset.notes || '';
+    document.getElementById('lightbox').hidden = true;
     history.replaceState(null, '', `#${index + 1}`);
     const id = slides[index].id;
     const video = document.getElementById('demo');
@@ -522,6 +583,129 @@ video { display: block; width: 100%; height: 100%; background: #000; object-fit:
   document.getElementById('advance').onclick = () => { if (cur < states.length - 1) tryGo(cur + 1); else { http.className = 'http err'; http.textContent = 'ENTREGUE é o último estado → 409'; } };
   document.getElementById('reset').onclick = () => { cur = 0; http.className = 'http ok'; http.textContent = 'PATCH /pedidos/:id/status → 200 RECEBIDO'; renderStates(); };
   renderStates();
+
+  // Documentação: amplia diagrama
+  const lb = document.getElementById('lightbox');
+  document.querySelectorAll('[data-fig]').forEach(b => b.onclick = () => {
+    lb.querySelector('img').src = `assets/doc/${b.dataset.fig}.png`;
+    lb.querySelector('span').textContent = b.textContent;
+    lb.hidden = false;
+  });
+  lb.onclick = () => { lb.hidden = true; };
+
+  // Orientação a objetos no código
+  const oo = [
+    ['Interface', 'Um contrato: diz o que todo produto sabe fazer, sem dizer como.', 'ProdutoPersonalizavel é o que o serviço enxerga de qualquer produto.', 'domain/ProdutoPersonalizavel.ts',
+`export interface ProdutoPersonalizavel {
+  getOpcoes(): OpcaoProduto[];
+  validarSelecao(sel): OpcaoProduto[];
+  calcularPreco(sel): number;
+  criarSnapshotOpcoes(sel): OpcaoSnapshot[];
+}`, 'T03: item inválido é recusado pela validação'],
+    ['Classe abstrata', 'Junta o código comum e obriga as filhas a completar o resto.', 'Produto checa disponibilidade e opções repetidas uma vez só, para todos.', 'domain/Produto.ts',
+`export abstract class Produto
+    implements ProdutoPersonalizavel {
+  readonly precoBase: number;
+  private _disponivel: boolean;
+
+  protected selecionar(sel) {
+    if (!this.disponivel)
+      throw new ErroRegra("PRODUTO_INDISPONIVEL");
+  }
+  abstract calcularPreco(sel): number;
+}`, 'T11: produto e sabor indisponíveis são recusados'],
+    ['Herança', 'A filha recebe tudo da mãe e acrescenta só o que é dela.', 'Hamburguer e Pizza herdam de Produto. A fábrica escolhe qual criar.', 'domain/FabricaProduto.ts',
+`class Hamburguer extends Produto { ... }
+class Pizza extends Produto { ... }
+
+function criarProduto(config): Produto {
+  if (config.tipo === "HAMBURGUER")
+    return new Hamburguer(config);
+  if (config.tipo === "PIZZA")
+    return new Pizza(config);
+}`, 'T12 e T13: a mesma regra da mãe vale nos dois produtos'],
+    ['Polimorfismo', 'A mesma chamada, um comportamento diferente para cada tipo.', 'O serviço chama calcularPreco sem saber se é pizza ou hambúrguer.', 'services/pedidoService.ts',
+`// no serviço: uma linha para qualquer produto
+const preco = produto.calcularPreco(sel);
+
+// Hamburguer: base + adicionais
+return this.precoBase + somaAdicionais;
+
+// Pizza: tamanho + MAIOR sabor + borda
+return this.precoBase + tamanho
+  + Math.max(...sabores) + borda + adicionais;`, 'T01 (R$ 33) e T04/T05 (maior sabor + borda)'],
+    ['Encapsulamento', 'O dado fica escondido; só muda pelo método que conhece a regra.', 'O status do Pedido é privado. Só avancarStatus troca, um passo por vez.', 'domain/Pedido.ts',
+`private _status: StatusPedido;
+get status() { return this._status; }
+
+avancarStatus(proximo: StatusPedido) {
+  if (sequencia[atual + 1] !== proximo)
+    throw new ErroRegra("TRANSICAO_INVALIDA",
+      "...não é permitida.", 409);
+  this._status = proximo;
+}`, 'T09 e T16: não pula nem volta etapas (HTTP 409)'],
+    ['Composição', 'Um objeto feito de outros, que só existem dentro dele.', 'Pedido tem ItemPedido; cada item guarda uma cópia de nome e preço.', 'domain/ItemPedido.ts',
+`class Pedido {
+  private readonly _itens: ItemPedido[];
+}
+class ItemPedido {
+  readonly nomeSnapshot: string;
+  readonly precoUnitario: number;
+  private readonly _opcoesSnapshot;
+}`, 'T08: mudar o catálogo não altera pedido antigo'],
+    ['Strategy', 'Várias formas de fazer a mesma tarefa, trocáveis.', 'Pix, cartão e dinheiro seguem a mesma interface de pagamento.', 'domain/Pagamento.ts',
+`interface PagamentoStrategy {
+  processar(valorCentavos): ResultadoPagamento;
+}
+class PixSimulado extends PagamentoSimulado {}
+class CartaoSimulado extends PagamentoSimulado {}
+
+obterEstrategiaPagamento(tipo).processar(total);`, 'T10: as três formas aprovam como simuladas'],
+    ['Repository', 'Esconde onde os dados ficam guardados.', 'O serviço recebe a interface pelo construtor; o teste troca o JSON pela memória.', 'repositories/PedidoRepository.ts',
+`interface PedidoRepository {
+  salvar(pedido): Promise<void>;
+  buscarPorId(id): Promise<Pedido | null>;
+}
+class JsonPedidoRepository implements PedidoRepository
+class PedidoRepositoryMemoria implements ...  // testes
+
+constructor(catalogo: ProdutoRepository,
+            pedidos: PedidoRepository) {}`, 'Reinício e 8 pedidos simultâneos sem perder dados'],
+  ];
+  const ooTabs = document.getElementById('oo-tabs');
+  function showOo(i) {
+    const [name, plain, where, file, src, test] = oo[i];
+    ooTabs.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+    document.getElementById('oo-name').textContent = name;
+    document.getElementById('oo-plain').textContent = plain;
+    document.getElementById('oo-where').textContent = where;
+    document.getElementById('oo-file').textContent = file;
+    document.getElementById('oo-src').textContent = src;
+    document.getElementById('oo-test').innerHTML = `<b>Teste que comprova</b> ${test}`;
+  }
+  oo.forEach(([name], i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'oo-tab';
+    b.innerHTML = `<i>${i + 1}</i>${name}`; b.onclick = () => showOo(i); ooTabs.appendChild(b);
+  });
+  showOo(0);
+
+  // Testes: problemas encontrados
+  const bugs = [
+    ['Carrinho sem os dados das opções', 'A resposta do carrinho saía sem o nome e o preço das opções escolhidas.', 'Resposta do carrinho preserva os dados das opções', 'A conversão para JSON passou a copiar todos os campos.'],
+    ['Erro 500 com corpo inválido', 'JSON malformado ou vazio derrubava a rota com erro interno.', 'JSON malformado ou corpo ausente retornam 400', 'Zod valida a entrada e o erro volta como 400, com mensagem.'],
+    ['Quantidade em texto aceita', '"quantidade": "2" era convertida sem avisar.', 'Rejeita quantidades não numéricas', 'Contrato estrito: só inteiro positivo.'],
+    ['Sabor repetido sem código certo', 'Marguerita duas vezes não devolvia o erro esperado.', 'T12 e T13', 'A pizza responde SABORES_INVALIDOS.'],
+    ['Swagger sem as rotas', 'A documentação OpenAPI não listava nenhuma rota.', 'OpenAPI documenta as sete rotas', 'Esquemas registrados em cada rota.'],
+    ['Tela rolando para o lado', 'No celular de 360 px, a página rolava na horizontal.', 'Navegador em 360, 390, 768 e 1280 px', 'Layout ajustado até não haver rolagem lateral.'],
+  ];
+  const bugsEl = document.getElementById('bugs');
+  bugs.forEach(([title, prob, test, fix]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'bug';
+    b.innerHTML = `<span class="b-tag">Problema</span><strong>${title}</strong><p>${prob}</p><div class="b-fix"><p><b>Pego por</b> ${test}</p><p><b>Correção</b> ${fix}</p></div><em class="b-hint">Ver o teste e a correção ›</em>`;
+    b.onclick = () => b.classList.toggle('open');
+    bugsEl.appendChild(b);
+  });
+  document.getElementById('t-all').onclick = () => bugsEl.querySelectorAll('.bug').forEach(b => b.classList.add('open'));
 
   document.fonts.ready.then(fit); fit(); show(index);
 })();
