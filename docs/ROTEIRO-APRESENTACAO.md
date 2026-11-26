@@ -3,23 +3,27 @@
 **26/11/2026 · IFPR Campus Paranaguá · Projetos Orientados a Objetos · Prof. Carlos Magno Nunes**  
 **Equipe:** Luan de Sordi Rebuli e Hiran Zanatta Filho.  
 **Material:** [apresentação em HTML](../entrega/apresentacao/index.html) (setas ou espaço, F tela cheia, N notas). A [versão em PowerPoint](../entrega/Larica-apresentacao.pptx) tem o desenho anterior e fica só como reserva.  
-**Tempo:** cerca de 9 min (o vídeo toca e a dupla narra por cima), mais perguntas. O limite é 10 min: ensaie. Nada precisa ser ligado: abra `entrega/apresentacao/index.html`.  
+**Tempo:** cerca de 9 min 35 s (o vídeo toca e a dupla narra por cima), mais perguntas. O limite é 10 min: ensaie. Nada precisa ser ligado: abra `entrega/apresentacao/index.html`.  
 **Estudo:** [guia de apresentação](GUIA-APRESENTACAO.md).
 
 ## Ordem da apresentação
 
-| Slide | Tempo | Quem fala | O que mostrar |
-| --- | ---: | --- | --- |
-| 1. Capa | 0:30 | Luan | Equipe e projeto acadêmico de delivery local. |
-| 2. Problema e escopo | 0:45 | Hiran | Escolhas e preço claros; a cozinha recebe a composição confirmada. |
-| 3. Três perfis | 0:45 | Hiran | Cliente, restaurante e entregador no mesmo pedido. |
-| 4. Arquitetura | 0:50 | Luan | React e Vite; Fastify e Zod; serviços, domínio e repositórios. |
-| 5. Orientação a objetos | 1:00 | Luan | Interface, herança, polimorfismo, encapsulamento, Strategy e Repository. |
-| 6. Preço (interativo) | 1:00 | Luan | Clássico R$ 33 (R$ 39 com entrega); trocar para a pizza, R$ 46 (R$ 52); clicar num terceiro sabor. |
-| 7. Estados (interativo) | 0:40 | Hiran | Clicar fora de ordem para mostrar o 409; depois Avançar. |
-| 8. Testes | 0:50 | Luan | 23 testes de API, 114 verificações e 3 cenários E2E em 25/11/2026. |
-| 9. Vídeo da demonstração | 2:00 | Luan e Hiran | Cliente, restaurante e entregas; narrar e pausar nos pontos do guia. |
-| 10. Limites e perguntas | 0:40 | Hiran | Limites locais e próximos passos. |
+| Slide | Tempo | Quem fala |
+| --- | ---: | --- |
+| 1. Capa | 0:30 | Luan |
+| 2. Problema e escopo | 0:35 | Hiran |
+| 3. Três perfis | 0:30 | Hiran |
+| 4. Documentação e processo | 0:40 | Hiran |
+| 5. Tecnologias | 0:40 | Hiran |
+| 6. Arquitetura | 0:50 | Luan |
+| 7. Orientação a objetos | 0:50 | Luan |
+| 8. Modelo de classes | 0:40 | Luan |
+| 9. Preço (interativo) | 0:40 | Luan |
+| 10. Estados (interativo) | 0:35 | Hiran |
+| 11. Testes | 0:30 | Luan |
+| 12. Exigências da disciplina | 0:35 | Luan |
+| 13. Vídeo da demonstração | 1:20 | Luan e Hiran |
+| 14. Limites e perguntas | 0:40 | Hiran |
 
 ## Oito perguntas prováveis
 

@@ -182,13 +182,24 @@ video { display: block; width: 100%; height: 100%; background: #000; object-fit:
 #hud:hover, #hud:focus-within { opacity: 1; } body.fs #hud #btn-notes, body.fs #hud #btn-fs { display: none; } body.clean #hud { opacity: 0; }
 :focus-visible { outline: 4px solid var(--orange); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+.tk{border-collapse:collapse;width:100%;margin-top:36px;font-size:30px}
+.tk td{border-bottom:2px solid #eadfd3;padding:17px 18px;vertical-align:top}
+.tk td:first-child{width:230px;font-weight:800;color:#7c2d12}
+.tk td:nth-child(2){width:520px;font-weight:800}
+.cm{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:34px}
+.cm>div{display:flex;flex-direction:column;gap:18px}
+.cm h3{font-size:30px;margin:0;color:#7c2d12}
+.cmbox{border:3px solid #2b140a;border-radius:16px;background:#fffdfb;padding:18px 22px;font-size:25px;line-height:1.4;color:#111827}
+.cmbox b{display:block;font-size:30px}
+.cmbox.hl{background:#fde7c2}
 </style>
 </head>
 <body>
 <div id="viewport"><div id="stage">
 
 <!-- 1 Capa -->
-<section class="slide cover" data-notes="<b>Luan · 0:30.</b> Apresentar a equipe e o projeto acadêmico de delivery local: uma hamburgueria e uma pizzaria de demonstração. Em seguida, Hiran apresenta o problema.">
+<section class="slide cover" data-notes="<b>Luan.</b> Apresentar a equipe e o projeto acadêmico de delivery local: uma hamburgueria e uma pizzaria de demonstração. Em seguida, Hiran apresenta o problema.">
   <div class="cover-copy">
     <img class="logo" src="assets/larica-logo.png" alt="Larica">
     <span class="kicker">Projetos Orientados a Objetos</span>
@@ -205,7 +216,7 @@ video { display: block; width: 100%; height: 100%; background: #000; object-fit:
 </section>
 
 <!-- 2 Problema -->
-<section class="slide" data-notes="<b>Hiran · 0:45.</b> Cliente vê escolhas e preço; cozinha recebe a composição confirmada. Escopo local: uma hamburgueria e uma pizzaria de demonstração, com catálogo fixo.">
+<section class="slide" data-notes="<b>Hiran.</b> Cliente vê escolhas e preço; cozinha recebe a composição confirmada. Escopo local: uma hamburgueria e uma pizzaria de demonstração, com catálogo fixo.">
   <span class="kicker">Problema e escopo</span>
   <h2 class="title">Personalizar sem deixar o pedido ambíguo</h2>
   <div class="trio">
@@ -217,7 +228,7 @@ video { display: block; width: 100%; height: 100%; background: #000; object-fit:
 </section>
 
 <!-- 3 Perfis -->
-<section class="slide" data-notes="<b>Hiran · 0:45.</b> Cliente compra e acompanha; restaurante prepara; entregador confirma retirada e entrega. Os três veem o mesmo pedido.">
+<section class="slide" data-notes="<b>Hiran.</b> Cliente compra e acompanha; restaurante prepara; entregador confirma retirada e entrega. Os três veem o mesmo pedido.">
   <span class="kicker">Perfis e fluxo</span>
   <h2 class="title">Três perfis, um pedido</h2>
   <div class="flow trio" style="display:grid">
@@ -231,7 +242,34 @@ video { display: block; width: 100%; height: 100%; background: #000; object-fit:
 </section>
 
 <!-- 4 Arquitetura -->
-<section class="slide" data-notes="<b>Luan · 0:50.</b> React e Vite na interface; HTTP em Fastify com Zod e Swagger; serviços coordenam, domínio valida e calcula, repositórios isolam os arquivos JSON.">
+<section class="slide" data-notes="<b>Hiran.</b> A documentação veio antes do código; datas do cronograma planejado.">
+  <span class="kicker">Documentação e processo · cronograma planejado</span>
+  <h2 class="title">Primeiro documentar, depois construir</h2>
+  <table class="tk">
+    <tr><td>19/11</td><td>Escopo e contratos</td><td>Termo de abertura, requisitos, MVP e fora do escopo</td></tr>
+    <tr><td>20 e 21/11</td><td>Domínio</td><td>Catálogo, preço e personalização</td></tr>
+    <tr><td>22 e 23/11</td><td>Pedido</td><td>Carrinho, pedido, persistência e estados</td></tr>
+    <tr><td>24/11</td><td>Testes</td><td>Cenários T01 a T16, correções e diagramas</td></tr>
+    <tr><td>25/11</td><td>Entrega</td><td>Documentação, manuais, slides e vídeo</td></tr>
+  </table>
+  <p style="font-size:30px;margin-top:34px">No documento: 10 regras de negócio, 5 histórias de usuário, contratos da API e diagramas UML.</p>
+</section>
+
+<section class="slide" data-notes="<b>Hiran.</b> Dizer para que serve cada tecnologia.">
+  <span class="kicker">Tecnologias</span>
+  <h2 class="title">Uma linguagem nas duas pontas</h2>
+  <table class="tk">
+    <tr><td>Linguagem</td><td>TypeScript</td><td>Tipos, classes, interfaces e modificadores de acesso</td></tr>
+    <tr><td>Interface</td><td>React 18 e Vite</td><td>Telas em componentes, no navegador</td></tr>
+    <tr><td>API</td><td>Fastify 5</td><td>Rotas HTTP no estilo REST, trocando JSON</td></tr>
+    <tr><td>Contratos</td><td>Zod e Swagger</td><td>Validação da entrada e documentação das rotas</td></tr>
+    <tr><td>Dados</td><td>Arquivos JSON</td><td>Catálogo e pedidos, atrás de repositórios</td></tr>
+    <tr><td>Qualidade</td><td>bun test, Playwright, ESLint</td><td>Testes de API, de navegador e análise do código</td></tr>
+    <tr><td>Execução</td><td>Bun</td><td>Instala, executa e testa o projeto</td></tr>
+  </table>
+</section>
+
+<section class="slide" data-notes="<b>Luan.</b> React e Vite na interface; HTTP em Fastify com Zod e Swagger; serviços coordenam, domínio valida e calcula, repositórios isolam os arquivos JSON.">
   <span class="kicker">Arquitetura</span>
   <h2 class="title">Da interface ao JSON local</h2>
   <div class="layers">
@@ -244,7 +282,7 @@ video { display: block; width: 100%; height: 100%; background: #000; object-fit:
 </section>
 
 <!-- 5 OO -->
-<section class="slide" data-notes="<b>Luan · 1:00.</b> Interface, herança e polimorfismo em produtos: Produto implementa ProdutoPersonalizavel; Hamburguer e Pizza calculam de formas diferentes. Encapsulamento no Pedido. Strategy no pagamento simulado e Repository na persistência.">
+<section class="slide" data-notes="<b>Luan.</b> Interface, herança e polimorfismo em produtos: Produto implementa ProdutoPersonalizavel; Hamburguer e Pizza calculam de formas diferentes. Encapsulamento no Pedido. Strategy no pagamento simulado e Repository na persistência.">
   <span class="kicker">Orientação a objetos</span>
   <h2 class="title" style="font-size:80px">A mesma interface, duas regras de preço</h2>
   <div class="oo-grid">
@@ -263,7 +301,29 @@ video { display: block; width: 100%; height: 100%; background: #000; object-fit:
 </section>
 
 <!-- 6 Preço interativo -->
-<section class="slide" id="s-price" data-notes="<b>Luan · 1:00.</b> Clique nas opções. Clássico: R$ 25 + R$ 3 + R$ 5 = R$ 33; com entrega, R$ 39. Pizza M sem recheio: R$ 28 + o maior entre R$ 12 e R$ 18 = R$ 46; com entrega, R$ 52. São pedidos separados. Tente um terceiro sabor para mostrar o bloqueio. Esta tela só ilustra a regra; no app, quem calcula é a API.">
+<section class="slide" data-notes="<b>Luan.</b> Mostrar as três famílias de classes e como se ligam.">
+  <span class="kicker">Modelo de classes</span>
+  <h2 class="title">Quem herda, quem implementa, quem usa</h2>
+  <div class="cm">
+    <div><h3>Produtos</h3>
+      <div class="cmbox"><b>ProdutoPersonalizavel</b>interface<br>validarSelecao, calcularPreco</div>
+      <div class="cmbox hl"><b>Produto</b>abstrata, implementa a interface</div>
+      <div class="cmbox"><b>Hamburguer · Pizza</b>herdam de Produto e definem a própria regra</div>
+    </div>
+    <div><h3>Pedido</h3>
+      <div class="cmbox hl"><b>Pedido</b>status privado<br>avancarStatus</div>
+      <div class="cmbox"><b>ItemPedido</b>composição: um pedido tem um ou mais itens, com cópia dos preços</div>
+      <div class="cmbox"><b>PagamentoStrategy</b>PixSimulado, CartaoSimulado, DinheiroSimulado</div>
+    </div>
+    <div><h3>Serviço e dados</h3>
+      <div class="cmbox hl"><b>PedidoService</b>recebe os repositórios pelo construtor</div>
+      <div class="cmbox"><b>PedidoRepository</b>interface, implementada por JsonPedidoRepository</div>
+      <div class="cmbox"><b>ProdutoRepository</b>interface, implementada por JsonProdutoRepository</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-price" data-notes="<b>Luan.</b> Clique nas opções. Clássico: R$ 25 + R$ 3 + R$ 5 = R$ 33; com entrega, R$ 39. Pizza M sem recheio: R$ 28 + o maior entre R$ 12 e R$ 18 = R$ 46; com entrega, R$ 52. São pedidos separados. Tente um terceiro sabor para mostrar o bloqueio. Esta tela só ilustra a regra; no app, quem calcula é a API.">
   <span class="kicker">Regras de preço · interativo</span>
   <h2 class="title">O servidor calcula em centavos</h2>
   <div class="price-wrap">
@@ -283,7 +343,7 @@ video { display: block; width: 100%; height: 100%; background: #000; object-fit:
 </section>
 
 <!-- 7 Estados interativo -->
-<section class="slide" id="s-states" data-notes="<b>Hiran · 0:40.</b> Clique em Avançar para seguir a sequência. Clique em um estado fora de ordem para mostrar o HTTP 409. O pedido preserva nomes, opções e preços (snapshot).">
+<section class="slide" id="s-states" data-notes="<b>Hiran.</b> Clique em Avançar para seguir a sequência. Clique em um estado fora de ordem para mostrar o HTTP 409. O pedido preserva nomes, opções e preços (snapshot).">
   <span class="kicker">Pedido e estados · interativo</span>
   <h2 class="title" style="font-size:80px">O pedido só avança um estado por vez</h2>
   <div class="states" id="states"></div>
@@ -292,7 +352,7 @@ video { display: block; width: 100%; height: 100%; background: #000; object-fit:
 </section>
 
 <!-- 8 Testes -->
-<section class="slide dark" data-notes="<b>Luan · 0:50.</b> Em 25/11/2026: 23 testes de API, 114 verificações expect e 3 cenários E2E, sem falhas registradas. API: T01 a T16, regras, snapshot e persistência. E2E: pedido completo, teclado e modal de pizza em quatro larguras.">
+<section class="slide dark" data-notes="<b>Luan.</b> Em 25/11/2026: 23 testes de API, 114 verificações expect e 3 cenários E2E, sem falhas registradas. API: T01 a T16, regras, snapshot e persistência. E2E: pedido completo, teclado e modal de pizza em quatro larguras.">
   <span class="kicker">Testes</span>
   <h2 class="title">O que foi verificado</h2>
   <div class="stats">
@@ -304,13 +364,25 @@ video { display: block; width: 100%; height: 100%; background: #000; object-fit:
 </section>
 
 <!-- 10 Vídeo -->
-<section class="slide dark" id="s-video" data-notes="<b>Luan e Hiran · 2:00.</b> Narrar por cima: cliente, restaurante, entregas. Pausar no preço e no erro do terceiro sabor. Vídeo gravado com dados temporários: hambúrguer com queijo e bacon (R$ 33, total R$ 39), pizza meio a meio R$ 46, bloqueio do terceiro sabor, restaurante e entregador até ENTREGUE. Espaço e setas trocam de slide; use os controles do vídeo para pausar.">
+<section class="slide" data-notes="<b>Luan.</b> Ligar cada item pedido na disciplina ao projeto.">
+  <span class="kicker">Exigências da disciplina</span>
+  <h2 class="title">Onde cada item está no Larica</h2>
+  <table class="tk">
+    <tr><td>UML</td><td>Cinco visões</td><td>Casos de uso, classes, sequência, estados e arquitetura</td></tr>
+    <tr><td>Padrões</td><td>Strategy e Repository</td><td>Pagamentos e armazenamento</td></tr>
+    <tr><td>Interfaces</td><td>Três contratos principais</td><td>ProdutoPersonalizavel, PagamentoStrategy, PedidoRepository</td></tr>
+    <tr><td>Herança</td><td>Produto</td><td>Hamburguer e Pizza, com calcularPreco diferente</td></tr>
+    <tr><td>Testes</td><td>T01 a T16</td><td>Automatizados com bun test</td></tr>
+  </table>
+</section>
+
+<section class="slide dark" id="s-video" data-notes="<b>Luan e Hiran.</b> Narrar por cima: cliente, restaurante, entregas. Pausar no preço e no erro do terceiro sabor. Vídeo gravado com dados temporários: hambúrguer com queijo e bacon (R$ 33, total R$ 39), pizza meio a meio R$ 46, bloqueio do terceiro sabor, restaurante e entregador até ENTREGUE. Espaço e setas trocam de slide; use os controles do vídeo para pausar.">
   <span class="kicker">Demonstração do app</span>
   <div class="video-frame"><video id="demo" src="demo.webm" controls muted preload="metadata"></video></div>
 </section>
 
 <!-- 11 Limites -->
-<section class="slide" data-notes="<b>Hiran · 0:40.</b> Deixar claros os limites locais e propor autenticação, banco relacional e gestão de catálogo. Abrir para perguntas.">
+<section class="slide" data-notes="<b>Hiran.</b> Deixar claros os limites locais e propor autenticação, banco relacional e gestão de catálogo. Abrir para perguntas.">
   <span class="kicker">Limites e próximos passos</span>
   <h2 class="title">O que falta para sair da demonstração</h2>
   <div class="two">
@@ -323,7 +395,7 @@ video { display: block; width: 100%; height: 100%; background: #000; object-fit:
 </div></div>
 <div id="progress"></div>
 <div id="notes" aria-live="polite"></div>
-<div id="hud"><button id="prev" aria-label="Slide anterior">‹</button><span id="counter">1 / 10</span><button id="next" aria-label="Próximo slide">›</button><button id="btn-notes">N notas</button><button id="btn-fs">F tela cheia</button></div>
+<div id="hud"><button id="prev" aria-label="Slide anterior">‹</button><span id="counter">1 / 14</span><button id="next" aria-label="Próximo slide">›</button><button id="btn-notes">N notas</button><button id="btn-fs">F tela cheia</button></div>
 <script>
 (() => {
   const stage = document.getElementById('stage');
