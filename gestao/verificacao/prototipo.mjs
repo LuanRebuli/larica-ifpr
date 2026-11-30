@@ -37,7 +37,7 @@ ct('CT02 preço atualizado e item indisponível não pode ser adicionado', t2.in
 await p.click('[data-produto="Hambúrguer da casa"] [data-a="mais"]');
 await p.click('[data-produto="Refrigerante"] [data-a="mais"]');
 await p.fill('[data-f="pedido"] [name="endereco"]', 'Rua de Teste, 1');
-await p.selectOption('[name="pagamento"]', 'Dinheiro');
+await p.check('[name="pagamento"][value="Dinheiro"]');
 await botao('Fazer pedido').click();
 const t3 = await p.textContent('[data-pedido="1"]');
 ct('CT03 pedido criado com itens, total e endereço', t3.includes('Hambúrguer') && t3.includes('30,90') && t3.includes('Rua de Teste'));
