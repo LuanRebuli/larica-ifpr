@@ -1,3 +1,5 @@
+<p align="center"><img src="app/larica-logo.png" alt="Larica" width="320"></p>
+
 # Larica · Delivery de refeições
 
 **Equipe 6** · Gestão de Projetos · Análise e Desenvolvimento de Sistemas · IFPR Campus Paranaguá
@@ -14,6 +16,12 @@
 
 - **[Abrir o protótipo funcionando](https://luanrebuli.github.io/larica-ifpr/gestao/app/)**
 - [Abrir a apresentação interativa](https://luanrebuli.github.io/larica-ifpr/gestao/apresentacao/)
+
+<p align="center"><a href="https://luanrebuli.github.io/larica-ifpr/gestao/app/"><img src="docs/tela-inicio.png" alt="Tela inicial do protótipo" width="760"></a></p>
+
+| Cardápio e carrinho | Painel do restaurante |
+| :---: | :---: |
+| <img src="docs/tela-cardapio.png" alt="Cardápio e carrinho" width="380"> | <img src="docs/tela-restaurante.png" alt="Painel do restaurante" width="380"> |
 
 ## Documentos
 
