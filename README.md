@@ -4,6 +4,13 @@
 
 # Larica
 
+> ## Gestão de Projetos · Equipe 6 (Prof. Wagner Faria de Souza Walichek)
+> **[Abrir o protótipo funcionando](https://luanrebuli.github.io/larica-ifpr/gestao/app/)** · [apresentação](https://luanrebuli.github.io/larica-ifpr/gestao/apresentacao/) · **[documentos: Book, casos de uso, cronograma, EAP e riscos](gestao/README.md)**
+>
+> O restante desta página é do trabalho de Projetos Orientados a Objetos, que é outra disciplina, com outra equipe e outro escopo.
+
+## Projetos Orientados a Objetos
+
 **Abrir online:** [apresentação](https://luanrebuli.github.io/larica-ifpr/entrega/apresentacao/index.html) · [vídeo da demonstração](https://luanrebuli.github.io/larica-ifpr/entrega/apresentacao/demo.webm) · [slides em PDF](entrega/Larica-slides.pdf)
 
 Delivery acadêmico de hambúrgueres e pizzas personalizáveis. O cliente monta o produto, confere o preço e acompanha o pedido; restaurante e entregador atualizam as etapas até a entrega.

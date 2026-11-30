@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larica · Protótipo · Equipe 6</title>
+<style>
+:root{--l:#e85d0c;--e:#2b1409;--f:#fff7ed;--b:#fff;--g:#6b5748;--ln:#ecd9c6}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 system-ui,Segoe UI,Arial,sans-serif;background:var(--f);color:var(--e)}
+header{background:var(--l);color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header strong{font-size:22px}header .sp{flex:1}
+main{max-width:900px;margin:0 auto;padding:16px}
+h2{margin:22px 0 8px;font-size:20px}h3{margin:0 0 6px;font-size:17px}
+.card{background:var(--b);border:2px solid var(--ln);border-radius:14px;padding:14px;margin:10px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>.sp{flex:1}
+input,select,textarea,button{font:inherit;padding:9px 11px;border-radius:9px;border:2px solid var(--ln);background:#fff;color:var(--e);max-width:100%}
+label{display:block;margin:8px 0 3px;font-weight:600;font-size:14px}
+label input,label select,label textarea{display:block;width:100%;font-weight:400;margin-top:3px}
+button{cursor:pointer;background:var(--e);border-color:var(--e);color:#fff;font-weight:700}
+button.s{background:#fff;color:var(--e)}
+button:disabled{opacity:.45;cursor:default}
+.tag{background:#ffe6cc;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.m{color:var(--g);font-size:14px}
+#msg{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--e);color:#fff;padding:11px 18px;border-radius:12px;max-width:92vw}
+#msg:empty{display:none}
+footer{max-width:900px;margin:24px auto;padding:0 16px 24px;color:var(--g);font-size:13px}
+</style>
+</head>
+<body>
+<header><strong>Larica</strong><span>delivery de refeições</span><span class="sp"></span><span id="quem"></span></header>
+<main id="app"></main>
+<div id="msg" role="status" aria-live="polite"></div>
+<footer>Protótipo acadêmico da Equipe 6 (Gestão de Projetos, IFPR Paranaguá). Roda só no navegador: os dados ficam neste aparelho, não há servidor, o login é de demonstração e nenhum pagamento é cobrado. Não digite dados pessoais reais.
+<br><button class="s" data-a="zerar">Restaurar dados de demonstração</button></footer>
+<script>
+'use strict';
+const CHAVE = 'larica-e6';
+const STATUS = { criado: 'Aguardando restaurante', confirmado: 'Confirmado', preparando: 'Em preparo', pronto: 'Pronto para retirada', aceito: 'Entregador a caminho do restaurante', retirado: 'Saiu para entrega', entregue: 'Entregue' };
+// máquina de estados: quem pode levar o pedido de cada estado para o próximo
+const PASSOS = { criado: ['restaurante', 'confirmado', 'Confirmar pedido'], confirmado: ['restaurante', 'preparando', 'Iniciar preparo'], preparando: ['restaurante', 'pronto', 'Liberar pedido'], pronto: ['entregador', 'aceito', 'Aceitar entrega'], aceito: ['entregador', 'retirado', 'Confirmar retirada'], retirado: ['entregador', 'entregue', 'Concluir entrega'] };
+const semente = () => ({
+  usuarios: [
+    { id: 'u1', nome: 'Cliente Demo', email: 'cliente@demo', senha: 'demo123', perfil: 'cliente' },
+    { id: 'u2', nome: 'Cozinha Demo', email: 'restaurante@demo', senha: 'demo123', perfil: 'restaurante' },
+    { id: 'u3', nome: 'Entregador Demo', email: 'entregador@demo', senha: 'demo123', perfil: 'entregador' },
+  ],
+  restaurantes: [{ id: 'r1', dono: 'u2', nome: 'Cantina Demo', endereco: 'Rua Exemplo, 100' }],
+  produtos: [
+    { id: 'p1', rest: 'r1', nome: 'Hambúrguer da casa', descricao: 'Pão, carne e queijo', preco: 24.9, disponivel: true },
+    { id: 'p2', rest: 'r1', nome: 'Pizza margherita', descricao: 'Molho, mussarela e manjericão', preco: 42, disponivel: true },
+    { id: 'p3', rest: 'r1', nome: 'Refrigerante', descricao: 'Lata 350 ml', preco: 6, disponivel: true },
+  ],
+  pedidos: [], seq: 1,
+});
+let memoria = null;
+const ler = () => { try { return JSON.parse(localStorage.getItem(CHAVE)) || memoria || semente(); } catch { return memoria || semente(); } };
+const gravar = () => { memoria = db; try { localStorage.setItem(CHAVE, JSON.stringify(db)); } catch { /* sem armazenamento: vale só nesta aba */ } };
+let db = ler();
+let sessao = null; try { sessao = sessionStorage.getItem(CHAVE + '-sessao'); } catch { /* sem sessão salva */ }
+let carrinho = {}, restAberto = null;
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const reais = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const eu = () => db.usuarios.find((u) => u.id === sessao);
+const novoId = (p) => p + Date.now().toString(36) + Math.floor(Math.random() * 1e4);
+let relogio;
+const aviso = (t) => { $('#msg').textContent = t; clearTimeout(relogio); relogio = setTimeout(() => { $('#msg').textContent = ''; }, 3500); };
+const entrar = (id) => { sessao = id; carrinho = {}; restAberto = null; try { id ? sessionStorage.setItem(CHAVE + '-sessao', id) : sessionStorage.removeItem(CHAVE + '-sessao'); } catch { /* segue em memória */ } };
+
+// regras: cada ação confere o perfil e o dono antes de mudar os dados
+const meuRestaurante = () => db.restaurantes.find((r) => r.dono === sessao);
+const pedidosVisiveis = () => {
+  const u = eu();
+  if (!u) return [];
+  if (u.perfil === 'cliente') return db.pedidos.filter((p) => p.cliente === u.id);
+  if (u.perfil === 'restaurante') return db.pedidos.filter((p) => p.rest === meuRestaurante()?.id);
+  return db.pedidos.filter((p) => p.entregador === u.id || p.status === 'pronto');
+};
+function avancar(id) {
+  const u = eu(), p = pedidosVisiveis().find((x) => x.id === id);
+  if (!p) throw new Error('Pedido não encontrado para este usuário.');
+  const passo = PASSOS[p.status];
+  if (!passo || passo[0] !== u.perfil) throw new Error('Mudança de status não permitida.');
+  if (passo[1] === 'aceito') p.entregador = u.id;
+  p.status = passo[1];
+}
+function criarPedido(endereco, obs, pagamento) {
+  const u = eu();
+  if (u?.perfil !== 'cliente') throw new Error('Somente clientes fazem pedidos.');
+  const itens = Object.entries(carrinho).map(([id, qtd]) => {
+    const pr = db.produtos.find((x) => x.id === id);
+    if (!pr || !pr.disponivel) throw new Error('Um item ficou indisponível. Revise o carrinho.');
+    return { nome: pr.nome, qtd, preco: pr.preco };
+  });
+  if (!itens.length) throw new Error('O carrinho está vazio.');
+  if (!endereco.trim()) throw new Error('Informe o endereço.');
+  if (!['Pix', 'Cartão', 'Dinheiro'].includes(pagamento)) throw new Error('Escolha a forma de pagamento.');
+  const total = itens.reduce((s, i) => s + i.qtd * i.preco, 0);
+  db.pedidos.push({ id: novoId('o'), numero: db.seq++, cliente: u.id, rest: restAberto, itens, total, endereco: endereco.trim(), obs: obs.trim(), pagamento, status: 'criado', entregador: null, avaliacao: null });
+  carrinho = {};
+}
+function avaliar(id, notaRest, notaEnt) {
+  const p = pedidosVisiveis().find((x) => x.id === id);
+  if (!p || eu().perfil !== 'cliente') throw new Error('Pedido não encontrado para este usuário.');
+  if (p.status !== 'entregue') throw new Error('Só é possível avaliar após a entrega.');
+  if (p.avaliacao) throw new Error('Pedido já avaliado.');
+  p.avaliacao = { restaurante: Number(notaRest), entregador: Number(notaEnt) };
+}
+
+// telas
+const notas = [5, 4, 3, 2, 1].map((n) => `<option>${n}</option>`).join('');
+const cartaoPedido = (p) => {
+  const u = eu(), passo = PASSOS[p.status], r = db.restaurantes.find((x) => x.id === p.rest);
+  return `<div class="card" data-pedido="${p.numero}"><div class="row"><h3>Pedido ${p.numero} · ${esc(r?.nome || '')}</h3><span class="sp"></span><span class="tag">${STATUS[p.status]}</span></div>
+<div>${p.itens.map((i) => `${i.qtd}× ${esc(i.nome)}`).join(', ')} · <b>${reais(p.total)}</b></div>
+<div class="m">Entrega: ${esc(p.endereco)} · Pagamento: ${p.pagamento}${p.obs ? ' · Obs.: ' + esc(p.obs) : ''}</div>
+${passo && passo[0] === u.perfil ? `<p><button data-a="avancar" data-id="${p.id}">${passo[2]}</button></p>` : ''}
+${u.perfil === 'cliente' && p.status === 'entregue' && !p.avaliacao ? `<form data-f="avaliar" data-id="${p.id}" class="row"><span>Restaurante</span><select name="r" aria-label="Nota do restaurante">${notas}</select><span>Entregador</span><select name="e" aria-label="Nota do entregador">${notas}</select><button>Avaliar</button></form>` : ''}
+${p.avaliacao ? `<div class="m">Avaliação: restaurante ${p.avaliacao.restaurante}/5 · entregador ${p.avaliacao.entregador}/5</div>` : ''}</div>`;
+};
+const listaPedidos = (titulo) => { const l = pedidosVisiveis().slice().reverse(); return `<h2>${titulo}</h2>${l.length ? l.map(cartaoPedido).join('') : '<p class="m">Nenhum pedido por enquanto.</p>'}`; };
+
+function telaEntrada() {
+  return `<div class="card"><h2>Entrar</h2><form data-f="login"><label>E-mail<input name="email" required autocomplete="username"></label><label>Senha<input name="senha" type="password" required autocomplete="current-password"></label><p><button>Entrar</button></p></form>
+<p class="m">Contas de demonstração (senha demo123):</p><div class="row">${['cliente', 'restaurante', 'entregador'].map((p) => `<button class="s" data-a="demo" data-id="${p}@demo">Entrar como ${p}</button>`).join('')}</div></div>
+<div class="card"><h2>Criar conta</h2><form data-f="cadastro"><label>Nome<input name="nome" required></label><label>E-mail<input name="email" required></label><label>Senha (mínimo 6)<input name="senha" type="password" minlength="6" required autocomplete="new-password"></label><label>Perfil<select name="perfil"><option value="cliente">Cliente</option><option value="restaurante">Restaurante</option><option value="entregador">Entregador</option></select></label><p><button>Cadastrar</button></p></form></div>`;
+}
+function telaCliente() {
+  const lojas = `<h2>Restaurantes</h2>${db.restaurantes.map((r) => `<div class="card row"><div><h3>${esc(r.nome)}</h3><span class="m">${esc(r.endereco)}</span></div><span class="sp"></span><button data-a="abrir" data-id="${r.id}">Ver cardápio</button></div>`).join('')}`;
+  let menu = '';
+  if (restAberto) {
+    const itens = db.produtos.filter((p) => p.rest === restAberto);
+    const total = Object.entries(carrinho).reduce((s, [id, q]) => s + q * db.produtos.find((p) => p.id === id).preco, 0);
+    menu = `<h2>Cardápio</h2>${itens.map((p) => `<div class="card row" data-produto="${esc(p.nome)}"><div><h3>${esc(p.nome)}</h3><span class="m">${esc(p.descricao)}</span><br><b>${reais(p.preco)}</b></div><span class="sp"></span>${p.disponivel ? `${carrinho[p.id] ? `<button class="s" data-a="menos" data-id="${p.id}" aria-label="Remover um">−</button><b>${carrinho[p.id]}</b>` : ''}<button data-a="mais" data-id="${p.id}">Adicionar</button>` : '<span class="tag">Indisponível</span>'}</div>`).join('') || '<p class="m">Este restaurante ainda não tem produtos.</p>'}
+<div class="card"><h3>Carrinho · ${reais(total)}</h3><form data-f="pedido"><label>Endereço de entrega<input name="endereco" required></label><label>Observações<textarea name="obs" rows="2"></textarea></label><label>Forma de pagamento (apenas registro)<select name="pagamento"><option>Pix</option><option>Cartão</option><option>Dinheiro</option></select></label><p><button ${total ? '' : 'disabled'}>Fazer pedido</button></p></form></div>`;
+  }
+  return lojas + menu + listaPedidos('Meus pedidos');
+}
+function telaRestaurante() {
+  const r = meuRestaurante();
+  const dados = `<div class="card"><h3>${r ? 'Dados do restaurante' : 'Cadastre o seu restaurante'}</h3><form data-f="restaurante"><label>Nome<input name="nome" required value="${esc(r?.nome || '')}"></label><label>Endereço<input name="endereco" required value="${esc(r?.endereco || '')}"></label><p><button>Salvar restaurante</button></p></form></div>`;
+  if (!r) return dados;
+  const prods = db.produtos.filter((p) => p.rest === r.id);
+  return `${listaPedidos('Pedidos recebidos')}<h2>Cardápio</h2>${prods.map((p) => `<form class="card row" data-f="produto" data-id="${p.id}" data-produto="${esc(p.nome)}"><b>${esc(p.nome)}</b><span class="sp"></span><span>R$</span><input name="preco" type="number" step="0.01" min="0.01" value="${p.preco}" aria-label="Preço" style="width:100px"><label class="row" style="margin:0"><input name="disp" type="checkbox" style="width:auto;display:inline" ${p.disponivel ? 'checked' : ''}> Disponível</label><button>Salvar</button></form>`).join('')}
+<div class="card"><h3>Novo produto</h3><form data-f="novoProduto"><label>Nome<input name="nome" required></label><label>Descrição<input name="descricao" required></label><label>Preço<input name="preco" type="number" step="0.01" min="0.01" required></label><p><button>Adicionar produto</button></p></form></div>${dados}`;
+}
+function desenhar() {
+  db = ler();
+  const u = eu();
+  if (!u) sessao = null;
+  $('#quem').innerHTML = u ? `${esc(u.nome)} · ${u.perfil} <button class="s" data-a="sair">Sair</button>` : '';
+  $('#app').innerHTML = !u ? telaEntrada() : u.perfil === 'cliente' ? telaCliente() : u.perfil === 'restaurante' ? telaRestaurante() : listaPedidos('Entregas');
+}
+
+const executar = (fn, ok) => { db = ler(); try { fn(); gravar(); if (ok) aviso(ok); } catch (e) { aviso(e.message); } desenhar(); };
+
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-a]');
+  if (!b) return;
+  const { a, id } = b.dataset;
+  if (a === 'demo') executar(() => entrar(db.usuarios.find((u) => u.email === id).id));
+  if (a === 'sair') { entrar(null); desenhar(); }
+  if (a === 'zerar') { db = semente(); gravar(); entrar(null); desenhar(); aviso('Dados restaurados.'); }
+  if (a === 'abrir') { restAberto = id; carrinho = {}; desenhar(); }
+  if (a === 'mais') { carrinho[id] = (carrinho[id] || 0) + 1; desenhar(); }
+  if (a === 'menos') { if (--carrinho[id] <= 0) delete carrinho[id]; desenhar(); }
+  if (a === 'avancar') executar(() => avancar(id), 'Status atualizado.');
+});
+document.addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const f = ev.target, v = Object.fromEntries(new FormData(f)), tipo = f.dataset.f, id = f.dataset.id;
+  if (tipo === 'login') executar(() => {
+    const u = db.usuarios.find((x) => x.email === v.email.trim().toLowerCase() && x.senha === v.senha);
+    if (!u) throw new Error('E-mail ou senha inválidos.');
+    entrar(u.id);
+  });
+  if (tipo === 'cadastro') executar(() => {
+    const email = v.email.trim().toLowerCase();
+    if (db.usuarios.some((x) => x.email === email)) throw new Error('E-mail já cadastrado.');
+    const novo = { id: novoId('u'), nome: v.nome.trim(), email, senha: v.senha, perfil: v.perfil };
+    db.usuarios.push(novo); entrar(novo.id);
+  }, 'Conta criada.');
+  if (tipo === 'pedido') executar(() => criarPedido(v.endereco, v.obs, v.pagamento), 'Pedido criado.');
+  if (tipo === 'avaliar') executar(() => avaliar(id, v.r, v.e), 'Avaliação registrada.');
+  if (tipo === 'restaurante') executar(() => {
+    if (eu()?.perfil !== 'restaurante') throw new Error('Sem permissão.');
+    const r = meuRestaurante();
+    if (r) Object.assign(r, { nome: v.nome.trim(), endereco: v.endereco.trim() });
+    else db.restaurantes.push({ id: novoId('r'), dono: sessao, nome: v.nome.trim(), endereco: v.endereco.trim() });
+  }, 'Restaurante salvo.');
+  if (tipo === 'produto') executar(() => {
+    const p = db.produtos.find((x) => x.id === id && x.rest === meuRestaurante()?.id);
+    if (!p || !(Number(v.preco) > 0)) throw new Error('Produto ou preço inválido.');
+    p.preco = Number(v.preco); p.disponivel = v.disp === 'on';
+  }, 'Cardápio atualizado.');
+  if (tipo === 'novoProduto') executar(() => {
+    const r = meuRestaurante();
+    if (!r || !(Number(v.preco) > 0)) throw new Error('Cadastre o restaurante e informe um preço válido.');
+    db.produtos.push({ id: novoId('p'), rest: r.id, nome: v.nome.trim(), descricao: v.descricao.trim(), preco: Number(v.preco), disponivel: true });
+  }, 'Produto adicionado.');
+});
+// outra aba mudou os dados (ex.: cliente em uma, restaurante em outra)
+addEventListener('storage', () => { if (!document.activeElement?.matches('input,textarea,select')) desenhar(); });
+desenhar();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+Verificação do protótipo em 30/11/2026
+PASSOU  CT01 login válido entra e senha inválida é recusada
+PASSOU  CT02 preço atualizado e item indisponível não pode ser adicionado
+PASSOU  CT03 pedido criado com itens, total e endereço
+PASSOU  CT04 forma de pagamento registrada, sem campo de cartão
+PASSOU  CT07 (antes) sem avaliação antes da entrega
+PASSOU  CT05 restaurante segue a ordem dos estados
+PASSOU  CT06 entregador aceita e conclui
+PASSOU  CT07 (depois) avaliação após a entrega
+PASSOU  CT08 outro cliente não vê o pedido (só na interface)
+PASSOU  CT09 restaurante é editado e outro perfil não tem acesso à edição
+PASSOU  Sem erros de JavaScript no console
+Falhas: 0
