@@ -383,26 +383,38 @@ video { display: block; width: 100%; height: 100%; background: #000; object-fit:
 </section>
 
 <!-- 6 Preço interativo -->
-<section class="slide" data-notes="<b>Luan.</b> Mostrar as três famílias de classes e como se ligam.">
-  <span class="kicker">Modelo de classes</span>
-  <h2 class="title">Quem herda, quem implementa, quem usa</h2>
-  <div class="cm">
-    <div><h3>Produtos</h3>
-      <div class="cmbox"><b>ProdutoPersonalizavel</b>interface<br>validarSelecao, calcularPreco</div>
-      <div class="cmbox hl"><b>Produto</b>abstrata, implementa a interface</div>
-      <div class="cmbox"><b>Hamburguer · Pizza</b>herdam de Produto e definem a própria regra</div>
+<section class="slide" data-notes="<b>Luan.</b> A interface define o contrato; Produto implementa esse contrato; Hambúrguer e Pizza herdam de Produto e calculam preços de formas diferentes. Um Pedido contém itens e guarda seus preços. O PedidoService usa repositórios para acessar os dados.">
+  <span class="kicker">Modelo de classes · visão simplificada</span>
+  <h2 class="title" style="font-size:80px">Como as classes se relacionam</h2>
+  <div style="display:flex;flex-direction:column;gap:28px;margin-top:48px">
+    <div style="display:grid;grid-template-columns:260px 1fr;align-items:center;gap:28px">
+      <div style="font-size:30px;font-weight:900;color:#9a3412">PRODUTOS</div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <div class="cmbox" style="flex:1;text-align:center;padding:22px"><b>ProdutoPersonalizavel</b>interface</div>
+        <div style="font-size:26px;text-align:center;font-weight:900">é implementada<br>por →</div>
+        <div class="cmbox hl" style="flex:0.8;text-align:center;padding:22px"><b>Produto</b>classe abstrata</div>
+        <div style="font-size:26px;text-align:center;font-weight:900">é herdada<br>por →</div>
+        <div class="cmbox" style="flex:1;text-align:center;padding:22px"><b>Hambúrguer e Pizza</b>cada um calcula seu preço</div>
+      </div>
     </div>
-    <div><h3>Pedido</h3>
-      <div class="cmbox hl"><b>Pedido</b>status privado<br>avancarStatus</div>
-      <div class="cmbox"><b>ItemPedido</b>composição: um pedido tem um ou mais itens, com cópia dos preços</div>
-      <div class="cmbox"><b>PagamentoStrategy</b>PixSimulado, CartaoSimulado, DinheiroSimulado</div>
+    <div style="display:grid;grid-template-columns:260px 1fr;align-items:center;gap:28px">
+      <div style="font-size:30px;font-weight:900;color:#9a3412">PEDIDO</div>
+      <div style="display:flex;align-items:center;gap:22px">
+        <div class="cmbox hl" style="flex:1;text-align:center;padding:22px"><b>Pedido</b>controla o status</div>
+        <div style="font-size:26px;text-align:center;font-weight:900">contém →</div>
+        <div class="cmbox" style="flex:2;text-align:center;padding:22px"><b>Itens do pedido</b>guardam produtos, opções e preços</div>
+      </div>
     </div>
-    <div><h3>Serviço e dados</h3>
-      <div class="cmbox hl"><b>PedidoService</b>recebe os repositórios pelo construtor</div>
-      <div class="cmbox"><b>PedidoRepository</b>interface, implementada por JsonPedidoRepository</div>
-      <div class="cmbox"><b>ProdutoRepository</b>interface, implementada por JsonProdutoRepository</div>
+    <div style="display:grid;grid-template-columns:260px 1fr;align-items:center;gap:28px">
+      <div style="font-size:30px;font-weight:900;color:#9a3412">DADOS</div>
+      <div style="display:flex;align-items:center;gap:22px">
+        <div class="cmbox hl" style="flex:1;text-align:center;padding:22px"><b>PedidoService</b>coordena o pedido</div>
+        <div style="font-size:26px;text-align:center;font-weight:900">usa →</div>
+        <div class="cmbox" style="flex:2;text-align:center;padding:22px"><b>Repositórios</b>acessam produtos e pedidos armazenados</div>
+      </div>
     </div>
   </div>
+  <div class="foot"><img src="assets/larica-logo.png" alt=""><span>Relações principais · diagrama completo na documentação</span></div>
 </section>
 
 <section class="slide" id="s-price" data-notes="<b>Luan.</b> Clique nas opções. Clássico: R$ 25 + R$ 3 + R$ 5 = R$ 33; com entrega, R$ 39. Pizza M sem recheio: R$ 28 + o maior entre R$ 12 e R$ 18 = R$ 46; com entrega, R$ 52. São pedidos separados. Tente um terceiro sabor para mostrar o bloqueio. Esta tela só ilustra a regra; no app, quem calcula é a API.">
