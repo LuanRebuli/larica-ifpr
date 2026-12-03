@@ -307,8 +307,8 @@ video { display: block; width: 100%; height: 100%; background: #000; object-fit:
   <div class="docs-wrap">
     <ul class="doc-list">
       <li><b>Escopo e regras</b><span>Termo de abertura, requisitos, fora do MVP, 10 regras de negócio</span></li>
-      <li><b>Histórias de usuário</b><span>5 histórias, cada uma ligada às regras e aos testes</span></li>
-      <li><b>Contrato da API</b><span>7 rotas, erros HTTP e Swagger em /docs</span></li>
+      <li><b>Histórias de usuário</b><span>10 histórias para cliente, restaurante, entregador e avaliação</span></li>
+      <li><b>Contrato da API</b><span>7 rotas, erros HTTP e <a href="http://127.0.0.1:3001/docs" target="_blank" rel="noopener">abrir Swagger local ↗</a> (API ligada)</span></li>
       <li><b>Diagramas UML</b><span>Casos de uso, classes, sequência, estados e arquitetura</span></li>
       <li><b>Plano e relatório de testes</b><span>T01 a T16 e o resultado da execução</span></li>
       <li><b>Manual e encerramento</b><span>Como rodar, o que foi entregue e o que falta</span></li>
@@ -324,6 +324,19 @@ video { display: block; width: 100%; height: 100%; background: #000; object-fit:
   </div>
   <div class="lightbox" id="lightbox" hidden><img alt=""><span></span></div>
   <div class="foot"><img src="assets/larica-logo.png" alt=""><span>Tudo no repositório: README, pasta docs e o PDF da documentação</span></div>
+</section>
+
+<section class="slide" data-notes="<b>Hiran.</b> Apresente rapidamente exemplos das histórias de usuário: o cliente personaliza e confere o preço, o restaurante prepara e o entregador conclui a entrega. O planejamento contém as dez histórias completas.">
+  <span class="kicker">Planejamento · histórias de usuário</span>
+  <h2 class="title" style="font-size:76px">O que cada pessoa precisa fazer</h2>
+  <table class="tk">
+    <tr><td>Cliente · HU03</td><td>Personalizar hambúrguer</td><td>Escolher pão, ponto e até três adicionais.</td></tr>
+    <tr><td>Cliente · HU04</td><td>Personalizar pizza</td><td>Escolher tamanho, borda e um ou dois sabores.</td></tr>
+    <tr><td>Cliente · HU05</td><td>Conferir o total</td><td>Ver subtotal, taxa de entrega e total antes do pedido.</td></tr>
+    <tr><td>Restaurante · HU08</td><td>Preparar o pedido</td><td>Listar pedidos e avançar o preparo na sequência.</td></tr>
+    <tr><td>Entregador · HU09</td><td>Realizar a entrega</td><td>Marcar a saída e a conclusão da entrega.</td></tr>
+  </table>
+  <div class="foot"><img src="assets/larica-logo.png" alt=""><span>Exemplos das 10 histórias · <a href="https://github.com/LuanRebuli/larica-ifpr/blob/main/docs/PLANEJAMENTO.md#histórias-de-usuário" target="_blank" rel="noopener">ver planejamento completo ↗</a></span></div>
 </section>
 
 <section class="slide" data-notes="<b>Hiran.</b> Dizer para que serve cada tecnologia.">
