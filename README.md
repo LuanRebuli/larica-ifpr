@@ -4,14 +4,11 @@
 
 # Larica
 
-> ## Gestão de Projetos · Equipe 6 (Prof. Wagner Faria de Souza Walichek)
-> **[Abrir o protótipo funcionando](https://luanrebuli.github.io/larica-ifpr/gestao/app/)** · [apresentação](https://luanrebuli.github.io/larica-ifpr/gestao/apresentacao/) · **[documentos: Book, casos de uso, cronograma, EAP e riscos](gestao/README.md)**
->
-> O restante desta página é do trabalho de Projetos Orientados a Objetos, que é outra disciplina, com outra equipe e outro escopo.
-
 ## Projetos Orientados a Objetos
 
-**Abrir online:** [apresentação](https://luanrebuli.github.io/larica-ifpr/entrega/apresentacao/index.html) · [vídeo da demonstração](https://luanrebuli.github.io/larica-ifpr/entrega/apresentacao/demo.webm) · [slides em PDF](entrega/Larica-slides.pdf)
+**Acessos:** [apresentação atual](https://luanrebuli.github.io/larica-ifpr/entrega/apresentacao/index.html) · [vídeo demonstrativo](https://luanrebuli.github.io/larica-ifpr/entrega/apresentacao/demo.webm) · [Swagger online](https://luanrebuli.github.io/larica-ifpr/entrega/swagger/) · [documentação em PDF](entrega/larica-documentacao.pdf)
+
+O Swagger online permite consultar um resumo das rotas. Para executar requisições, é necessário rodar a API localmente.
 
 Delivery acadêmico de hambúrgueres e pizzas personalizáveis. O cliente monta o produto, confere o preço e acompanha o pedido; restaurante e entregador atualizam as etapas até a entrega.
 
@@ -145,3 +142,7 @@ A documentação foi feita antes do código e continua no repositório. Os diagr
 | <img src="docs/assets/casos-de-uso.png" alt="Diagrama de casos de uso" width="260"> | <img src="docs/assets/classes.png" alt="Diagrama de classes" width="260"> | <img src="docs/assets/estados.png" alt="Diagrama de estados" width="260"> |
 
 A [versão anterior em PowerPoint](entrega/Larica-apresentacao.pptx) fica só como reserva.
+
+## Outro trabalho neste repositório
+
+A pasta [Gestão de Projetos](gestao/README.md) contém o trabalho de outra disciplina, com outra equipe e outro escopo: [protótipo](https://luanrebuli.github.io/larica-ifpr/gestao/app/) · [apresentação](https://luanrebuli.github.io/larica-ifpr/gestao/apresentacao/).
